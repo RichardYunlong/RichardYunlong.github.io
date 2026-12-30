@@ -27,10 +27,13 @@ git push origin main
 
 | 路径 | 内容 |
 |---|---|
-| `/` | 站点首页（当前线上版） |
+| `/` | 站点首页（当前线上版，含 `#shows` 作品区） |
 | `/demo/` | 星尘版主题预览（视频首屏 + 星尘粒子 + 玻璃卡片，`noindex`） |
 | `/ideas/` | 待开发功能清单（本地草稿 + 导入导出，`noindex`） |
 | `/data/ideas.json` | 待开发功能归档数据（公开、版本化） |
+| `/data/projects.json` | 首页「在做的事」项目数据（GitHub 仓库快照） |
+| `/assets/hero-loop.mp4` | 作品区/首屏循环短片（H.264、无音轨、5 秒、16:9、720p） |
+| `/assets/hero-poster.jpg` | 上述短片的封面图（`preload="none"` 时显示） |
 
 `/ideas/` 的数据流程：页面里新增/编辑 → 存在浏览器 localStorage → 点「导出 JSON」下载 → 交给维护者执行 `tools/push.ps1` 提交进仓库 → 全端可见。字段与规则见 `heweipage项目开发规范.md` 第 8.5 节。
 

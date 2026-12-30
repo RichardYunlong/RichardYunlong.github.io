@@ -76,7 +76,7 @@
     height: 62px;
   }
   /* 锚点跳转时给固定顶栏留出空间，避免标题被盖住 */
-  #top, #about, #create, #work, #links { scroll-margin-top: 78px; }
+  #top, #about, #create, #work, #shows, #links { scroll-margin-top: 78px; }
   .card:target { border-color: var(--accent); }
   .brand {
     display: flex; align-items: center; gap: 10px;
@@ -199,6 +199,20 @@
   .pill.doing { color: var(--accent); background: var(--accent-soft); }
   .pill.done { color: #15a05a; background: rgba(21, 160, 90, .13); }
 
+  /* ── 作品 ───────────────────────────── */
+  .work-video { margin: 0 0 20px; }
+  .work-video video {
+    width: 100%; display: block; aspect-ratio: 16 / 9;
+    border-radius: 14px; border: 1px solid var(--line);
+    background: #0a0d12; object-fit: cover; box-shadow: var(--shadow);
+  }
+  .work-video figcaption {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px;
+    margin-top: 10px; font-size: 13px; color: var(--text-soft);
+  }
+  .work-video figcaption b { color: var(--text); font-size: 14px; font-weight: 640; }
+  ul.list.works { margin-top: 2px; }
+
   /* ── 页脚 ───────────────────────────── */
   footer {
     margin-top: 34px; padding: 26px 0 44px;
@@ -230,6 +244,7 @@
     <nav class="nav-links">
       <a href="/" class="on">首页</a>
       <a href="#work">在做的事</a>
+      <a href="#shows">作品</a>
       <a href="/ideas/">待开发</a>
       <a href="#links">联系</a>
       <button class="theme-btn" id="themeBtn" title="切换主题" aria-label="切换主题">◐</button>
@@ -251,7 +266,7 @@
     </p>
     <div class="cta">
       <a class="btn primary" href="#work">看工具</a>
-      <a class="btn" href="#create">读作品</a>
+      <a class="btn" href="#shows">读作品</a>
     </div>
   </section>
 
@@ -270,6 +285,33 @@
         <p>自建跨平台的本地工作台：追剧管理、图鉴、写作编辑器，功能与数据分离、支持热升级。</p>
       </div>
     </div>
+  </section>
+
+  <!-- ══ 作品 ══ -->
+  <section id="shows" class="reveal">
+    <p class="sec-title">作品</p>
+
+    <figure class="work-video">
+      <video id="workVideo" controls preload="none" playsinline
+             poster="/assets/hero-poster.jpg" aria-label="星云循环：AI 生成的深空循环短片">
+        <source src="/assets/hero-loop.mp4" type="video/mp4">
+      </video>
+      <figcaption>
+        <b>星云循环</b>
+        <span>AI 生成的深空循环短片 · 5 秒 · 16:9 · 720p · 无音轨</span>
+      </figcaption>
+    </figure>
+
+    <ul class="list works">
+      <li>
+        <span class="when">长篇</span>
+        <span class="what"><b>玄幻长篇</b><span>已完成一部 130 万字作品，正在推进千万字级的连载计划。</span></span>
+      </li>
+      <li>
+        <span class="when">制作中</span>
+        <span class="what"><b>《云龙战神》AI 漫剧</b><span>把小说文本转成分镜、出图、配音、成片的一体化管线，仍在调试。</span></span>
+      </li>
+    </ul>
   </section>
 
   <!-- ══ 在做的事 ══ -->

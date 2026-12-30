@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "updated": "2026-12-30T21:40:20+08:00",
+  "updated": "2026-12-30T21:59:42+08:00",
   "items": [
     {
       "id": "idea-20261230-001",
-      "title": "作品墙接入真实视频",
-      "note": "把「作品」区的 3 个占位卡换成真实短片或漫剧片段：卡片 preload=none，悬停静音预览，点击进详情；视频体积超 5 MB 的走对象存储直链。",
-      "status": "todo",
+      "title": "作品区接入真实视频",
+      "note": "首页 #shows 作品区已放《星云循环》真实短片（assets/hero-loop.mp4，5 秒 16:9 720p 无音轨，preload=none）。",
+      "status": "done",
       "priority": "high",
       "createdAt": "2026-12-30"
     },

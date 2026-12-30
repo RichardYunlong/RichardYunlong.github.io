@@ -21,8 +21,11 @@
     --accent: #2563eb;
     --accent-soft: rgba(37, 99, 235, .10);
     --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .06);
-    --nebula-opacity: .34;
+    --nebula-opacity: 1;
     --star-opacity: .3;
+    --neb1: rgba(104, 96, 190, .16);
+    --neb2: rgba(52, 104, 190, .14);
+    --neb3: rgba(148, 92, 190, .11);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -37,6 +40,9 @@
       --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 12px 32px rgba(0, 0, 0, .45);
       --nebula-opacity: 1;
       --star-opacity: 1;
+      --neb1: rgba(58, 42, 110, .62);
+      --neb2: rgba(20, 58, 122, .55);
+      --neb3: rgba(96, 52, 130, .34);
     }
   }
   :root[data-theme="dark"] {
@@ -51,6 +57,9 @@
     --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 12px 32px rgba(0, 0, 0, .45);
     --nebula-opacity: 1;
     --star-opacity: 1;
+    --neb1: rgba(58, 42, 110, .62);
+    --neb2: rgba(20, 58, 122, .55);
+    --neb3: rgba(96, 52, 130, .34);
   }
 
   * { box-sizing: border-box; }
@@ -121,9 +130,9 @@
   .page-bg .nebula {
     position: absolute; inset: -6%;
     background:
-      radial-gradient(52vw 52vw at 20% 14%, rgba(58, 42, 110, .62), transparent 62%),
-      radial-gradient(46vw 46vw at 82% 24%, rgba(20, 58, 122, .55), transparent 64%),
-      radial-gradient(62vw 44vw at 48% 92%, rgba(96, 52, 130, .34), transparent 70%);
+      radial-gradient(52vw 52vw at 20% 14%, var(--neb1), transparent 62%),
+      radial-gradient(46vw 46vw at 82% 24%, var(--neb2), transparent 64%),
+      radial-gradient(62vw 44vw at 48% 92%, var(--neb3), transparent 70%);
     opacity: var(--nebula-opacity);
     animation: drift 68s ease-in-out infinite alternate;
     will-change: transform;

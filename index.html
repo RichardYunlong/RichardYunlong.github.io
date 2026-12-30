@@ -277,6 +277,126 @@
     .reveal { opacity: 1; transform: none; }
     html { scroll-behavior: auto; }
   }
+
+  /* ── 可点击卡片（本地工具链） ── */
+  .card-btn {
+    display: block; width: 100%; text-align: left; font: inherit; cursor: pointer;
+    background: var(--card); color: inherit; border: 1px solid var(--line);
+  }
+  .card-btn:hover .arrow { color: var(--accent); transform: translate(2px, -2px); }
+
+  /* ── 二级窗体：模板网站生成引导 ── */
+  .modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; }
+  .modal[hidden] { display: none; }
+  .modal-backdrop {
+    position: absolute; inset: 0; background: rgba(8, 10, 16, .58);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .modal-panel {
+    position: relative; width: min(640px, 100%); max-height: calc(100vh - 32px); overflow: auto;
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, .38); padding: 20px; animation: panelIn .26s ease both;
+  }
+  @keyframes panelIn { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: none; } }
+  .modal-x {
+    position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border-radius: 8px;
+    border: 1px solid transparent; background: transparent; color: var(--text-soft);
+    font-size: 15px; line-height: 1; cursor: pointer;
+  }
+  .modal-x:hover { background: var(--bg-soft); color: var(--text); border-color: var(--line); }
+  .modal h2 { margin: 0 26px 4px 0; font-size: 16.5px; font-weight: 680; letter-spacing: -.01em; }
+  .modal .sub { margin: 0; color: var(--text-soft); font-size: 12.5px; }
+  .gen-sec { padding: 13px 0; }
+  .gen-sec + .gen-sec { border-top: 1px solid var(--line); }
+
+  /* 上：AI 对话框演示 */
+  .demo-wrap { position: relative; margin-top: 12px; }
+  .chat {
+    background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 12px 12px; font-size: 12.5px; overflow: hidden;
+  }
+  .chat-bar { display: flex; align-items: center; gap: 6px; color: var(--text-soft); font-size: 11.5px; margin-bottom: 10px; }
+  .chat-bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); display: inline-block; }
+  .chat-bar b { margin-left: 6px; font-weight: 600; }
+  .chat-attach { display: flex; flex-wrap: wrap; gap: 6px; min-height: 25px; }
+  .att {
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 4px;
+    border: 1px solid var(--line); border-radius: 7px; background: var(--card);
+    color: var(--text); opacity: 0; transform: translateY(5px) scale(.96);
+    transition: opacity .3s ease, transform .3s ease;
+  }
+  .att.on { opacity: 1; transform: none; }
+  .att i {
+    font-style: normal; font-size: 9.5px; font-weight: 700; letter-spacing: .04em;
+    color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 2px 4px;
+  }
+  .chat-input {
+    margin-top: 9px; display: flex; align-items: center; min-height: 34px;
+    padding: 7px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--card);
+    color: var(--text); font-size: 12.5px; line-height: 1.5;
+  }
+  .caret { width: 1.5px; height: 14px; background: var(--accent); opacity: 0; flex: none; }
+  .chat.typing .caret { opacity: 1; animation: blink 1s steps(2, start) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .chat-foot { margin-top: 9px; display: flex; align-items: center; gap: 10px; min-height: 26px; }
+  .chat-send {
+    border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: #fff;
+    font: inherit; font-size: 12px; font-weight: 600; padding: 4px 12px; cursor: default; opacity: .5;
+    transition: opacity .25s, transform .12s;
+  }
+  .chat-send.ready { opacity: 1; }
+  .chat-send.tap { transform: scale(.94); }
+  .chat-status { color: var(--text-soft); font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
+  .chat-status .spin {
+    width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--line);
+    border-top-color: var(--accent); display: inline-block; animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .chat-status .num { color: var(--accent); font-weight: 700; }
+  .gen-result {
+    position: absolute; inset: 0; display: grid; place-items: center; border-radius: 12px;
+    background: color-mix(in srgb, var(--card) 90%, transparent);
+    opacity: 0; transform: scale(.97); pointer-events: none;
+    transition: opacity .32s ease, transform .32s ease;
+  }
+  .gen-result.on { opacity: 1; transform: none; }
+  .gen-result span { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 680; color: var(--text); }
+  .gen-result em {
+    font-style: normal; display: grid; place-items: center; width: 24px; height: 24px;
+    border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px;
+  }
+  .gen-replay {
+    margin-top: 9px; border: 0; background: none; padding: 0; font: inherit; font-size: 12px;
+    color: var(--text-soft); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+  }
+  .gen-replay:hover { color: var(--accent); }
+
+  /* 中：说明 */
+  .gen-copy { margin: 0; color: var(--text-soft); font-size: 13.4px; line-height: 1.78; }
+  .gen-copy .quote {
+    display: block; margin: 9px 0; padding: 9px 12px; border-left: 2px solid var(--accent);
+    background: var(--accent-soft); border-radius: 0 8px 8px 0; color: var(--text); font-size: 12.8px;
+  }
+
+  /* 下：下载 */
+  .gen-files { display: grid; gap: 8px; }
+  .file-row {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--bg-soft);
+    color: var(--text); text-decoration: none; transition: .18s;
+  }
+  .file-row:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .file-row i {
+    font-style: normal; font-size: 9.5px; font-weight: 700; color: var(--accent);
+    background: var(--accent-soft); border-radius: 4px; padding: 3px 5px;
+  }
+  .file-row b { font-weight: 600; font-size: 13.4px; }
+  .file-row small { margin-left: auto; color: var(--text-soft); font-size: 11.5px; white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) {
+    .modal-panel { animation: none; }
+    .chat.typing .caret { animation: none; opacity: 0; }
+    .chat-status .spin { animation: none; }
+  }
 </style>
 </head>
 <body>
@@ -333,11 +453,12 @@
         <p>已完成一部 130 万字作品，正在推进千万字级的连载计划，题材围绕修行体系与世界观搭建。</p>
         <span class="go">番茄小说 · 在线阅读</span>
       </a>
-      <div class="card">
+      <button class="card card-link card-btn" id="toolchainCard" type="button">
         <div class="kicker">开发</div>
-        <h3>本地工具链</h3>
+        <h3>本地工具链<span class="arrow">↗</span></h3>
         <p>自建跨平台的本地工作台：追剧管理、图鉴、写作编辑器，功能与数据分离、支持热升级。</p>
-      </div>
+        <span class="go">生成一个属于我自己的模板网站</span>
+      </button>
     </div>
   </section>
 
@@ -398,6 +519,55 @@
   </footer>
 
 </main>
+
+<!-- ══ 二级窗体：模板网站生成引导 ══ -->
+<div class="modal" id="genModal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="genTitle">
+    <button class="modal-x" type="button" data-close aria-label="关闭">✕</button>
+    <h2 id="genTitle">用这套规范，生成属于你自己的模板网站</h2>
+    <p class="sub">三个区域：先看它怎么跑，再把文件拿到手。</p>
+
+    <!-- 上：AI 对话框演示 -->
+    <div class="gen-sec">
+      <div class="demo-wrap">
+        <div class="chat" id="genChat">
+          <div class="chat-bar"><i></i><i></i><i></i><b>AI 工具</b></div>
+          <div class="chat-attach">
+            <span class="att"><i>MD</i>标签管理规范.md</span>
+            <span class="att"><i>MD</i>技术架构规范.md</span>
+            <span class="att"><i>MD</i>前端设计规范.md</span>
+          </div>
+          <div class="chat-input"><span id="genText"></span><span class="caret"></span></div>
+          <div class="chat-foot">
+            <button class="chat-send" id="genSend" type="button" tabindex="-1">发送 ↑</button>
+            <span class="chat-status" id="genStatus"></span>
+          </div>
+        </div>
+        <div class="gen-result" id="genResult"><span><em>✓</em>网站生成成功</span></div>
+      </div>
+      <button class="gen-replay" id="genReplay" type="button">再看一次</button>
+    </div>
+
+    <!-- 中：操作说明 -->
+    <div class="gen-sec">
+      <p class="gen-copy">
+        将下面几个文件下载到您本地，在任意一个 AI 工具的对话框中，添加这些文件为附件，然后输入
+        <span class="quote">参考这些规范文件，帮我生成一个属于我自己的模板网站，我要开始创造属于自己的世界</span>
+        确认发送。
+      </p>
+    </div>
+
+    <!-- 下：下载 -->
+    <div class="gen-sec">
+      <div class="gen-files">
+        <a class="file-row" href="specs/标签管理规范.md" download><i>MD</i><b>标签管理规范</b><small>下载 ↓</small></a>
+        <a class="file-row" href="specs/技术架构规范.md" download><i>MD</i><b>技术架构规范</b><small>下载 ↓</small></a>
+        <a class="file-row" href="specs/前端设计规范.md" download><i>MD</i><b>前端设计规范</b><small>下载 ↓</small></a>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
   // 年份
@@ -542,6 +712,98 @@
         }).join('');
       })
       .catch(() => { ideaList.innerHTML = '<li class="muted">待开发清单暂时读取不到，稍后刷新试试。</li>'; });
+  }
+
+  // ── 二级窗体：模板网站生成引导 ──
+  const genModal = document.getElementById('genModal');
+  const genCard = document.getElementById('toolchainCard');
+
+  if (genModal && genCard) {
+    const chat = document.getElementById('genChat');
+    const atts = genModal.querySelectorAll('.att');
+    const genText = document.getElementById('genText');
+    const genSend = document.getElementById('genSend');
+    const genStatus = document.getElementById('genStatus');
+    const genResult = document.getElementById('genResult');
+    const genReplay = document.getElementById('genReplay');
+    const PROMPT = '参考这些规范文件，帮我生成一个属于我自己的模板网站，我要开始创造属于自己的世界';
+    const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let genTimers = [], lastFocus = null;
+
+    const clearGen = () => { genTimers.forEach(clearTimeout); genTimers = []; };
+    const wait = (fn, ms) => { genTimers.push(setTimeout(fn, ms)); };
+
+    const reset = () => {
+      clearGen();
+      atts.forEach((el) => el.classList.remove('on'));
+      chat.classList.remove('typing');
+      genText.textContent = '';
+      genSend.classList.remove('ready', 'tap');
+      genSend.textContent = '发送 ↑';
+      genStatus.innerHTML = '';
+      genResult.classList.remove('on');
+    };
+
+    const play = () => {
+      reset();
+      if (still()) {
+        atts.forEach((el) => el.classList.add('on'));
+        genText.textContent = PROMPT;
+        genSend.classList.add('ready');
+        genSend.textContent = '已发送';
+        genResult.classList.add('on');
+        return;
+      }
+      // 1. 附件逐个出现
+      atts.forEach((el, i) => wait(() => el.classList.add('on'), 260 + i * 320));
+      // 2. 逐字输入
+      const typeStart = 1300;
+      wait(() => chat.classList.add('typing'), typeStart);
+      for (let i = 1; i <= PROMPT.length; i++) {
+        wait(() => { genText.textContent = PROMPT.slice(0, i); }, typeStart + i * 26);
+      }
+      const typedAt = typeStart + PROMPT.length * 26 + 260;
+      // 3. 发送可点 → 点击
+      wait(() => genSend.classList.add('ready'), typedAt);
+      wait(() => { genSend.classList.add('tap'); genSend.textContent = '发送中…'; }, typedAt + 420);
+      wait(() => genSend.classList.remove('tap'), typedAt + 560);
+      // 4. 等待提示 + 3·2·1 倒数
+      wait(() => chat.classList.remove('typing'), typedAt + 560);
+      wait(() => { genStatus.innerHTML = '<span class="spin"></span>正在生成'; }, typedAt + 700);
+      ['3', '2', '1'].forEach((n, i) => {
+        wait(() => { genStatus.innerHTML = '<span class="spin"></span>正在生成 · <span class="num">' + n + '</span>'; }, typedAt + 1500 + i * 800);
+      });
+      // 5. 成功
+      const doneAt = typedAt + 1500 + 3 * 800 + 300;
+      wait(() => { genStatus.innerHTML = '<span class="spin"></span>正在生成 · <span class="num">0</span>'; }, doneAt - 200);
+      wait(() => {
+        genStatus.innerHTML = '';
+        genSend.textContent = '已发送';
+        genResult.classList.add('on');
+      }, doneAt);
+    };
+
+    const open = () => {
+      lastFocus = document.activeElement;
+      genModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      play();
+      genModal.querySelector('.modal-x').focus({ preventScroll: true });
+    };
+
+    const close = () => {
+      genModal.hidden = true;
+      document.body.style.overflow = '';
+      clearGen();
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    };
+
+    genCard.addEventListener('click', open);
+    genReplay.addEventListener('click', play);
+    genModal.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', close));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !genModal.hidden) close();
+    });
   }
 </script>
 </body>

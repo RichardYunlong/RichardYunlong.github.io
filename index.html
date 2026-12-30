@@ -75,6 +75,9 @@
     display: flex; align-items: center; justify-content: space-between;
     height: 62px;
   }
+  /* 锚点跳转时给固定顶栏留出空间，避免标题被盖住 */
+  #top, #about, #create, #work, #links { scroll-margin-top: 78px; }
+  .card:target { border-color: var(--accent); }
   .brand {
     display: flex; align-items: center; gap: 10px;
     font-weight: 650; letter-spacing: .01em; color: var(--text);
@@ -248,7 +251,7 @@
     </p>
     <div class="cta">
       <a class="btn primary" href="#work">看工具</a>
-      <a class="btn" href="#about">读作品</a>
+      <a class="btn" href="#create">读作品</a>
     </div>
   </section>
 
@@ -256,7 +259,7 @@
   <section id="about" class="reveal">
     <p class="sec-title">关于</p>
     <div class="cards two">
-      <div class="card">
+      <div class="card" id="create">
         <div class="kicker">创作</div>
         <h3>玄幻长篇</h3>
         <p>已完成一部 130 万字作品，正在推进千万字级的长篇计划，题材围绕修行体系与世界观搭建。</p>

@@ -109,6 +109,21 @@
 
   /* ── Hero ───────────────────────────── */
   .hero { padding: 78px 0 54px; }
+  .hero-bg { position: relative; overflow: hidden; }
+  .hero-video {
+    position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+    width: 100vw; height: 100%; object-fit: cover;
+    opacity: .34; z-index: 0; pointer-events: none;
+    mask-image: linear-gradient(to bottom, #000 0%, #000 54%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 54%, transparent 100%);
+  }
+  .hero-video[hidden] { display: none; }
+  .hero-bg::before {
+    content: ""; position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+    width: 100vw; height: 100%; z-index: 1; pointer-events: none;
+    background: radial-gradient(70% 78% at 46% 34%, transparent 0%, var(--bg) 76%);
+  }
+  .hero-bg > *:not(.hero-video) { position: relative; z-index: 2; }
   .eyebrow {
     display: inline-flex; align-items: center; gap: 7px;
     font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase;
@@ -209,17 +224,6 @@
   .pill.done { color: #15a05a; background: rgba(21, 160, 90, .13); }
 
   /* ── 作品 ───────────────────────────── */
-  .work-video { margin: 0 0 20px; }
-  .work-video video {
-    width: 100%; display: block; aspect-ratio: 16 / 9;
-    border-radius: 14px; border: 1px solid var(--line);
-    background: #0a0d12; object-fit: cover; box-shadow: var(--shadow);
-  }
-  .work-video figcaption {
-    display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px;
-    margin-top: 10px; font-size: 13px; color: var(--text-soft);
-  }
-  .work-video figcaption b { color: var(--text); font-size: 14px; font-weight: 640; }
   ul.list.works { margin-top: 2px; }
 
   /* ── 页脚 ───────────────────────────── */
@@ -263,8 +267,12 @@
 
 <main class="wrap" id="top">
 
-  <!-- ══ Hero ══ -->
-  <section class="hero reveal">
+  <!-- ══ Hero（星云循环作为背景层） ══ -->
+  <section class="hero hero-bg reveal" id="hero">
+    <video class="hero-video" id="heroVideo" muted loop playsinline preload="none"
+           poster="/assets/hero-poster.jpg" aria-hidden="true">
+      <source src="/assets/hero-loop.mp4" type="video/mp4">
+    </video>
     <span class="eyebrow"><span class="dot"></span>独立开发・本地工具链</span>
     <h1>
       让每个人都有一个自己的小世界。
@@ -301,17 +309,6 @@
   <section id="shows" class="reveal">
     <p class="sec-title">作品</p>
 
-    <figure class="work-video">
-      <video id="workVideo" controls preload="none" playsinline
-             poster="/assets/hero-poster.jpg" aria-label="星云循环：AI 生成的深空循环短片">
-        <source src="/assets/hero-loop.mp4" type="video/mp4">
-      </video>
-      <figcaption>
-        <b>星云循环</b>
-        <span>AI 生成的深空循环短片 · 5 秒 · 16:9 · 720p · 无音轨</span>
-      </figcaption>
-    </figure>
-
     <ul class="list works">
       <li>
         <span class="when">长篇</span>
@@ -320,6 +317,10 @@
       <li>
         <span class="when">制作中</span>
         <span class="what"><b>《云龙战神》AI 漫剧</b><span>把小说文本转成分镜、出图、配音、成片的一体化管线，仍在调试。</span></span>
+      </li>
+      <li>
+        <span class="when">视觉</span>
+        <span class="what"><b>星云循环</b><span>AI 生成的深空循环短片，5 秒 · 16:9 · 720p · 无音轨，用作本站首屏背景。</span></span>
       </li>
     </ul>
   </section>
@@ -398,6 +399,27 @@
     items.forEach((el) => io.observe(el));
   } else {
     items.forEach((el) => el.classList.add('in'));
+  }
+
+  // ── 首屏背景视频：宽屏且未开启「减少动效」时才播放 ──
+  const heroVideo = document.getElementById('heroVideo');
+  if (heroVideo) {
+    const hideHero = () => { heroVideo.hidden = true; };
+    heroVideo.addEventListener('error', hideHero, true);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || window.matchMedia('(max-width: 768px)').matches) {
+      hideHero();
+    } else {
+      const kick = () => {
+        try {
+          heroVideo.load();
+          const pr = heroVideo.play();
+          if (pr && pr.catch) pr.catch(hideHero);
+        } catch (e) { hideHero(); }
+      };
+      if ('requestIdleCallback' in window) requestIdleCallback(kick, { timeout: 2500 });
+      else setTimeout(kick, 800);
+    }
   }
 
   // ── 在做的事：GitHub 项目 + 待开发清单 ────────────

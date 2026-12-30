@@ -1,0 +1,8 @@
+# 凭据与本地文件，切勿提交
+.gh-token.txt
+*.local
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+node_modules/

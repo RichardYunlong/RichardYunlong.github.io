@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>何伟 Richard · 个人主页</title>
+<meta name="description" content="何伟（Richard）的个人主页：玄幻小说创作与本地工具链开发。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='70' font-size='56' font-family='system-ui' font-weight='700' fill='white' text-anchor='middle'>何</text></svg>">
+<style>
+  :root {
+    --bg: #fbfbfd;
+    --bg-soft: #f1f2f6;
+    --card: #ffffff;
+    --text: #16181d;
+    --text-soft: #5b6170;
+    --line: #e4e6ec;
+    --accent: #2563eb;
+    --accent-soft: rgba(37, 99, 235, .10);
+    --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0c0d10;
+      --bg-soft: #14161b;
+      --card: #14161b;
+      --text: #ecedf1;
+      --text-soft: #9aa1b1;
+      --line: #24272f;
+      --accent: #6b9bff;
+      --accent-soft: rgba(107, 155, 255, .14);
+      --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 12px 32px rgba(0, 0, 0, .45);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c0d10;
+    --bg-soft: #14161b;
+    --card: #14161b;
+    --text: #ecedf1;
+    --text-soft: #9aa1b1;
+    --line: #24272f;
+    --accent: #6b9bff;
+    --accent-soft: rgba(107, 155, 255, .14);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 12px 32px rgba(0, 0, 0, .45);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    transition: background .25s ease, color .25s ease;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 22px; }
+
+  /* ── 顶栏 ───────────────────────────── */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s ease;
+  }
+  header.scrolled { border-bottom-color: var(--line); }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 62px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 650; letter-spacing: .01em; color: var(--text);
+    text-decoration: none; font-size: 15px;
+  }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--accent), #8b5cf6);
+    color: #fff; font-size: 14px; font-weight: 700;
+    display: grid; place-items: center;
+  }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-links a {
+    color: var(--text-soft); text-decoration: none; font-size: 14px;
+    padding: 6px 10px; border-radius: 8px; transition: .18s ease;
+  }
+  .nav-links a:hover { color: var(--text); background: var(--bg-soft); }
+  .theme-btn {
+    width: 34px; height: 34px; border-radius: 10px; margin-left: 6px;
+    border: 1px solid var(--line); background: var(--card);
+    color: var(--text-soft); cursor: pointer; font-size: 15px;
+    display: grid; place-items: center; transition: .18s ease;
+  }
+  .theme-btn:hover { color: var(--text); border-color: var(--accent); }
+
+  /* ── Hero ───────────────────────────── */
+  .hero { padding: 78px 0 54px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-soft);
+    padding: 5px 11px; border-radius: 999px; margin-bottom: 22px;
+    font-weight: 600;
+  }
+  .eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: currentColor; box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  h1 {
+    font-size: clamp(30px, 5.4vw, 44px);
+    line-height: 1.25; margin: 0 0 18px;
+    letter-spacing: -.02em; font-weight: 700;
+  }
+  h1 .thin { color: var(--text-soft); font-weight: 400; display: block; font-size: .55em; margin-top: 8px; letter-spacing: 0; }
+  .lede { color: var(--text-soft); font-size: 16.5px; max-width: 34em; margin: 0 0 30px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 9px 16px; border-radius: 10px; font-size: 14.5px;
+    text-decoration: none; font-weight: 550; transition: .18s ease;
+    border: 1px solid var(--line); color: var(--text); background: var(--card);
+  }
+  .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+  .btn.primary {
+    background: var(--accent); border-color: var(--accent); color: #fff;
+    box-shadow: 0 6px 18px var(--accent-soft);
+  }
+  .btn.primary:hover { filter: brightness(1.06); }
+
+  /* ── 分区 ───────────────────────────── */
+  section { padding: 26px 0; }
+  .sec-title {
+    font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--text-soft); font-weight: 600; margin: 0 0 16px;
+  }
+  .cards { display: grid; gap: 12px; }
+  @media (min-width: 620px) { .cards.two { grid-template-columns: 1fr 1fr; } }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 20px; box-shadow: var(--shadow);
+    transition: .2s ease;
+  }
+  .card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .card h3 { margin: 0 0 6px; font-size: 16px; letter-spacing: -.01em; }
+  .card p { margin: 0; color: var(--text-soft); font-size: 14.5px; }
+  .card .kicker { font-size: 12px; color: var(--accent); font-weight: 600; letter-spacing: .04em; margin-bottom: 8px; }
+
+  ul.list { list-style: none; margin: 0; padding: 0; }
+  ul.list li {
+    display: flex; gap: 12px; padding: 13px 0;
+    border-bottom: 1px solid var(--line); font-size: 15px;
+  }
+  ul.list li:last-child { border-bottom: 0; }
+  ul.list .when {
+    color: var(--text-soft); font-size: 13px; min-width: 84px;
+    font-variant-numeric: tabular-nums; padding-top: 2px;
+  }
+  ul.list .what b { font-weight: 600; }
+  ul.list .what span { color: var(--text-soft); font-size: 14px; display: block; }
+
+  /* ── 页脚 ───────────────────────────── */
+  footer {
+    margin-top: 34px; padding: 26px 0 44px;
+    border-top: 1px solid var(--line);
+    color: var(--text-soft); font-size: 13.5px;
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
+    align-items: center;
+  }
+  footer a { color: var(--text-soft); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  footer a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* 入场 */
+  .reveal { opacity: 0; transform: translateY(10px); }
+  .reveal.in { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s ease; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header id="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark">何</span>
+      <span>何伟 · Richard</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">关于</a>
+      <a href="#work">在做的事</a>
+      <a href="#links">联系</a>
+      <button class="theme-btn" id="themeBtn" title="切换主题" aria-label="切换主题">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- ══ Hero：这里换成你自己的简介 ══ -->
+  <section class="hero reveal">
+    <span class="eyebrow"><span class="dot"></span>个人主页 · 建设中</span>
+    <h1>
+      写故事，也写工具。
+      <span class="thin">玄幻小说创作者 · 本地工具链开发者</span>
+    </h1>
+    <p class="lede">
+      你好，我是何伟。日常在做两件事：把千万字级的长篇玄幻写下去，以及折腾各种能让自己更顺手的本地程序——
+      写作编辑器、追剧工作台、AI 辅助流程。这个站点会陆续放上作品与项目。
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/RichardYunlong" target="_blank" rel="noopener">GitHub 主页 →</a>
+      <a class="btn" href="#work">看看在做的事</a>
+    </div>
+  </section>
+
+  <!-- ══ 关于 ══ -->
+  <section id="about" class="reveal">
+    <p class="sec-title">关于</p>
+    <div class="cards two">
+      <div class="card">
+        <div class="kicker">创作</div>
+        <h3>玄幻长篇</h3>
+        <p>已完成一部 130 万字作品，正在推进千万字级的长篇计划，题材围绕修行体系与世界观搭建。</p>
+      </div>
+      <div class="card">
+        <div class="kicker">开发</div>
+        <h3>本地工具链</h3>
+        <p>自建跨平台的本地工作台：追剧管理、图鉴、写作编辑器，功能与数据分离、支持热升级。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 在做的事 ══ -->
+  <section id="work" class="reveal">
+    <p class="sec-title">在做的事</p>
+    <ul class="list">
+      <li>
+        <span class="when">进行中</span>
+        <span class="what"><b>长篇玄幻创作</b><span>百万字级连载，配套自建的资料库与人物档案体系。</span></span>
+      </li>
+      <li>
+        <span class="when">持续迭代</span>
+        <span class="what"><b>本地工作台《我的世界》</b><span>追剧、图鉴、写作、星档等模块，Windows / macOS / Linux 本地运行。</span></span>
+      </li>
+      <li>
+        <span class="when">实验</span>
+        <span class="what"><b>AI 漫剧与自动化流程</b><span>把小说文本转成分镜、出图、配音、成片的一体化管线。</span></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ══ 联系 ══ -->
+  <section id="links" class="reveal">
+    <p class="sec-title">联系</p>
+    <div class="cards two">
+      <a class="card" href="https://github.com/RichardYunlong" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+        <h3>GitHub</h3>
+        <p>@RichardYunlong</p>
+      </a>
+      <!-- 换成你自己的邮箱 -->
+      <a class="card" href="mailto:hello@example.com" style="text-decoration:none;color:inherit">
+        <h3>邮箱</h3>
+        <p>hello@example.com</p>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="year">2026</span> 何伟 · Richard</span>
+    <span>Hosted on <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a></span>
+  </footer>
+
+</main>
+
+<script>
+  // 年份
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // 顶栏分隔线
+  const bar = document.getElementById('topbar');
+  const onScroll = () => bar.classList.toggle('scrolled', window.scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // 主题切换：auto → light → dark 循环
+  const root = document.documentElement;
+  const btn = document.getElementById('themeBtn');
+  const saved = localStorage.getItem('theme');
+  if (saved) root.dataset.theme = saved;
+  const icons = { auto: '◐', light: '☀', dark: '☾' };
+  btn.textContent = icons[root.dataset.theme || 'auto'];
+  btn.addEventListener('click', () => {
+    const cur = root.dataset.theme || 'auto';
+    const next = cur === 'auto' ? 'light' : cur === 'light' ? 'dark' : 'auto';
+    root.dataset.theme = next;
+    localStorage.setItem('theme', next);
+    btn.textContent = icons[next];
+  });
+
+  // 入场动画
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: .12 });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('in'));
+  }
+</script>
+</body>
+</html>

@@ -23,6 +23,22 @@ git push origin main
 - 联系方式卡片里的邮箱 `hello@example.com`
 - `index.html` 中 `<meta name="description">` 与 `<title>`
 
+## 发布通道（本机 github.com 被阻断）
+
+本机 `github.com:443` 直连超时，`git push` / `git clone` 不可用；`api.github.com` 正常。因此：
+
+```powershell
+cd D:\hewei\heweipage
+git add . && git commit -m "改动说明"      # 本地留痕
+pwsh -File .\tools\push.ps1 -Message "改动说明"   # 通过 API 发布
+pwsh -File .\tools\push.ps1 -Status               # 查看构建状态与线上可访问性
+```
+
+`tools/push.ps1` 会以「完整目录树替换」的方式同步：本地删掉的文件在远端也会被删除。
+具备代理条件后，执行一次 `git fetch origin && git reset --hard origin/main` 对齐历史，即可回归标准 git 流程。
+
+开发约束、配额限制、技术选型与数据接入方案见 **`heweipage项目开发规范.md`**。
+
 ## 注意
 
 `.gh-token.txt` 是本地凭据文件，已在 `.gitignore` 中忽略，**不要提交**。

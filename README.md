@@ -23,6 +23,17 @@ git push origin main
 - 联系方式卡片里的邮箱 `hello@example.com`
 - `index.html` 中 `<meta name="description">` 与 `<title>`
 
+## 页面清单
+
+| 路径 | 内容 |
+|---|---|
+| `/` | 站点首页（当前线上版） |
+| `/demo/` | 星尘版主题预览（视频首屏 + 星尘粒子 + 玻璃卡片，`noindex`） |
+| `/ideas/` | 待开发功能清单（本地草稿 + 导入导出，`noindex`） |
+| `/data/ideas.json` | 待开发功能归档数据（公开、版本化） |
+
+`/ideas/` 的数据流程：页面里新增/编辑 → 存在浏览器 localStorage → 点「导出 JSON」下载 → 交给维护者执行 `tools/push.ps1` 提交进仓库 → 全端可见。字段与规则见 `heweipage项目开发规范.md` 第 8.5 节。
+
 ## 发布通道（本机 github.com 被阻断）
 
 本机 `github.com:443` 直连超时，`git push` / `git clone` 不可用；`api.github.com` 正常。因此：

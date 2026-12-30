@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "updated": "2026-12-30T00:00:00+08:00",
+  "items": [
+    {
+      "id": "idea-20261230-001",
+      "title": "作品墙接入真实视频",
+      "note": "把「作品」区的 3 个占位卡换成真实短片或漫剧片段：卡片 preload=none，悬停静音预览，点击进详情；视频体积超 5 MB 的走对象存储直链。",
+      "status": "todo",
+      "priority": "high",
+      "createdAt": "2026-12-30"
+    },
+    {
+      "id": "idea-20261230-002",
+      "title": "首页主题切换",
+      "note": "把纸感编辑风、星尘玻璃、瑞士网格做成可切换主题，CSS 变量 + data-theme，右上角按钮循环切换，选择记在 localStorage。",
+      "status": "doing",
+      "priority": "high",
+      "createdAt": "2026-12-30"
+    },
+    {
+      "id": "idea-20261230-003",
+      "title": "替换联系区占位邮箱",
+      "note": "把 hello@example.com 换成真实可用地址，并同步更新 meta description 与页脚信息。",
+      "status": "todo",
+      "priority": "mid",
+      "createdAt": "2026-12-30"
+    },
+    {
+      "id": "idea-20261230-004",
+      "title": "绑定自有域名",
+      "note": "目前地址是 richardyunlong.github.io。若要 hewei 相关的地址，需自备域名 + CNAME 文件，国内访问建议加 CDN。",
+      "status": "todo",
+      "priority": "low",
+      "createdAt": "2026-12-30"
+    }
+  ]
+}

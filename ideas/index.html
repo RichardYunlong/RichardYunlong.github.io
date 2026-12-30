@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>待开发功能 · HeWei Richard</title>
+<meta name="description" content="heweipage 站点的待开发功能清单：灵感记录、状态跟踪与归档。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='70' font-size='54' font-family='system-ui' font-weight='700' fill='white' text-anchor='middle'>H</text></svg>">
+<style>
+  :root{
+    --bg:#fbfbfd; --card:#fff; --text:#16181d; --soft:#5b6170; --faint:#8b93a4;
+    --line:#e4e6ec; --line-2:#eef0f4; --accent:#2563eb; --accent-soft:rgba(37,99,235,.10);
+    --todo:#8b93a4; --doing:#2563eb; --done:#15a05a;
+    --p-high:#e0554a; --p-mid:#e0a032; --p-low:#8b93a4;
+    --shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
+    --r:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0c0d10; --card:#14161b; --text:#ecedf1; --soft:#9aa1b1; --faint:#6f7787;
+      --line:#24272f; --line-2:#1b1e25; --accent:#6b9bff; --accent-soft:rgba(107,155,255,.14);
+      --todo:#7f8798; --doing:#6b9bff; --done:#3ecf8e;
+      --p-high:#ff7468; --p-mid:#f0b552; --p-low:#7f8798;
+      --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 32px rgba(0,0,0,.45);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0c0d10; --card:#14161b; --text:#ecedf1; --soft:#9aa1b1; --faint:#6f7787;
+    --line:#24272f; --line-2:#1b1e25; --accent:#6b9bff; --accent-soft:rgba(107,155,255,.14);
+    --todo:#7f8798; --doing:#6b9bff; --done:#3ecf8e;
+    --p-high:#ff7468; --p-mid:#f0b552; --p-low:#7f8798;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 32px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+  a{color:inherit}
+
+  header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:640;font-size:15px}
+  .mark{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:700;background:linear-gradient(135deg,#2563eb,#8b5cf6)}
+  .nav-r{display:flex;align-items:center;gap:6px}
+  .nav-r a,.icon-btn{font-size:13.5px;color:var(--soft);text-decoration:none;padding:7px 11px;border-radius:9px;border:1px solid transparent;background:none;cursor:pointer;transition:.18s}
+  .nav-r a:hover,.icon-btn:hover{color:var(--text);background:var(--line-2)}
+
+  .head{padding:44px 0 24px}
+  h1{margin:0 0 10px;font-size:clamp(24px,3.6vw,32px);letter-spacing:-.02em;font-weight:700}
+  .sub{margin:0;color:var(--soft);font-size:14.5px;max-width:44em}
+
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:24px 0 20px}
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:10px;font-size:13.5px;font-weight:550;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;transition:.18s;font-family:inherit}
+  .btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 18px var(--accent-soft)}
+  .btn.primary:hover{filter:brightness(1.06)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+  .spacer{flex:1}
+
+  .tabs{display:inline-flex;gap:4px;background:var(--line-2);padding:4px;border-radius:11px}
+  .tabs button{border:0;background:none;color:var(--soft);font-size:13px;padding:6px 13px;border-radius:8px;cursor:pointer;font-family:inherit;transition:.18s}
+  .tabs button.on{background:var(--card);color:var(--text);box-shadow:var(--shadow);font-weight:600}
+
+  .pending{display:none;align-items:center;gap:10px;padding:11px 14px;border-radius:11px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);font-size:13.5px;color:var(--text);margin-bottom:18px}
+  .pending.on{display:flex}
+  .pending b{color:var(--accent)}
+  .pending button{margin-left:auto;border:0;background:var(--accent);color:#fff;font-size:12.5px;padding:6px 12px;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:600}
+
+  .grid{display:grid;gap:12px;padding-bottom:34px}
+  @media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 14px;box-shadow:var(--shadow);transition:.2s;position:relative}
+  .item:hover{border-color:color-mix(in srgb,var(--accent) 42%,var(--line))}
+  .item.done{opacity:.72}
+  .item-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+  .dot{width:7px;height:7px;border-radius:50%;margin-top:8px;flex:none}
+  .dot.high{background:var(--p-high)} .dot.mid{background:var(--p-mid)} .dot.low{background:var(--p-low)}
+  .title{font-size:15.5px;font-weight:640;letter-spacing:-.01em;flex:1}
+  .item.done .title{text-decoration:line-through;text-decoration-color:var(--faint);color:var(--soft)}
+  .note{margin:0 0 12px;color:var(--soft);font-size:13.8px;white-space:pre-wrap}
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--faint)}
+  .pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;cursor:pointer;border:1px solid transparent;font-family:inherit;background:none}
+  .pill.todo{color:var(--todo);background:var(--line-2);border-color:var(--line)}
+  .pill.doing{color:var(--doing);background:var(--accent-soft);border-color:color-mix(in srgb,var(--doing) 30%,transparent)}
+  .pill.done{color:var(--done);background:color-mix(in srgb,var(--done) 12%,transparent);border-color:color-mix(in srgb,var(--done) 30%,transparent)}
+  .pill:hover{filter:brightness(.96)}
+  .badge{font-size:10.5px;padding:2px 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .acts{margin-left:auto;display:flex;gap:2px}
+  .acts button{border:0;background:none;color:var(--faint);font-size:12px;padding:4px 7px;border-radius:7px;cursor:pointer;font-family:inherit}
+  .acts button:hover{color:var(--text);background:var(--line-2)}
+  .acts button.del:hover{color:var(--p-high);background:color-mix(in srgb,var(--p-high) 12%,transparent)}
+
+  .empty{padding:56px 20px;text-align:center;color:var(--faint);font-size:14px;border:1px dashed var(--line);border-radius:var(--r)}
+
+  footer{border-top:1px solid var(--line);padding:24px 0 44px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;color:var(--faint);font-size:12.5px}
+  footer a{color:var(--soft);text-decoration:none;border-bottom:1px dotted var(--line)}
+
+  dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);padding:0;width:min(520px,92vw);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+  dialog::backdrop{background:rgba(6,8,12,.55);backdrop-filter:blur(3px)}
+  .dlg-h{padding:18px 20px;border-bottom:1px solid var(--line);font-weight:640;font-size:15px}
+  .dlg-b{padding:18px 20px;display:grid;gap:14px}
+  label{display:block;font-size:12.5px;color:var(--soft);margin-bottom:6px}
+  input[type=text],textarea,select{width:100%;font-family:inherit;font-size:14px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;outline:none;transition:.18s}
+  input[type=text]:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  textarea{min-height:88px;resize:vertical;line-height:1.6}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .dlg-f{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#16181d;color:#fff;font-size:13px;padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.28s;z-index:60}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .toast{background:#ecedf1;color:#111}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><span class="mark">H</span><span>HeWei · Richard</span></a>
+    <div class="nav-r">
+      <a href="/">首页</a>
+      <button class="icon-btn" id="themeBtn" title="切换主题">◐</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <h1>待开发功能</h1>
+    <p class="sub">这里记录这个站点接下来要做的事。新增的灵感先存在本机浏览器里，点「导出」下载成 JSON 发给我，我再提交进仓库 —— 归档后所有设备都能看到。</p>
+  </div>
+
+  <div class="bar">
+    <button class="btn primary" id="addBtn">+ 新增卡片</button>
+    <div class="tabs" id="tabs">
+      <button data-f="all" class="on">全部</button>
+      <button data-f="todo">待开发</button>
+      <button data-f="doing">进行中</button>
+      <button data-f="done">已实现</button>
+    </div>
+    <span class="spacer"></span>
+    <button class="btn" id="exportBtn">导出 JSON</button>
+    <button class="btn" id="importBtn">导入</button>
+    <input type="file" id="fileInput" accept="application/json,.json" hidden>
+  </div>
+
+  <div class="pending" id="pendingBar">
+    <span>本机有 <b id="pendingCount">0</b> 条未归档改动（仅存在这台浏览器）。</span>
+    <button id="exportInline">导出并提交</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>还没有卡片。点「+ 新增卡片」记下第一个想法。</div>
+
+  <footer>
+    <span>数据来源：<a href="../data/ideas.json">data/ideas.json</a>（公开、版本化）</span>
+    <span>本地草稿：localStorage · 清缓存会丢，记得导出</span>
+  </footer>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="dlgForm">
+    <div class="dlg-h" id="dlgTitle">新增卡片</div>
+    <div class="dlg-b">
+      <div>
+        <label for="fTitle">标题（必填）</label>
+        <input type="text" id="fTitle" maxlength="60" placeholder="例如：作品墙接入真实视频" required>
+      </div>
+      <div>
+        <label for="fNote">说明（可选）</label>
+        <textarea id="fNote" maxlength="600" placeholder="记下背景、约束、参考做法"></textarea>
+      </div>
+      <div class="row">
+        <div>
+          <label for="fStatus">状态</label>
+          <select id="fStatus">
+            <option value="todo">待开发</option>
+            <option value="doing">进行中</option>
+            <option value="done">已实现</option>
+          </select>
+        </div>
+        <div>
+          <label for="fPriority">优先级</label>
+          <select id="fPriority">
+            <option value="high">高</option>
+            <option value="mid" selected>中</option>
+            <option value="low">低</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="dlg-f">
+      <button type="button" class="btn" id="dlgCancel">取消</button>
+      <button type="submit" class="btn primary" id="dlgSave">保存</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+  var DATA_URL = '../data/ideas.json';
+  var LS_KEY = 'heweipage.ideas.v1';
+  var STATUS_TEXT = { todo:'待开发', doing:'进行中', done:'已实现' };
+  var PRIORITY_ORDER = { high:0, mid:1, low:2 };
+
+  var state = {
+    remote: [],          // 线上已归档
+    localItems: {},      // 本机改动/新增，按 id 覆盖
+    deleted: [],         // 本机删除的远端 id
+    filter: 'all',
+    editingId: null,
+    loaded: false
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var grid = $('grid'), empty = $('empty');
+
+  // ── 本地存储 ─────────────────────────────
+  function loadLocal(){
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      state.localItems = d.items || {};
+      state.deleted = d.deleted || [];
+    } catch(e){ /* 损坏则忽略 */ }
+  }
+  function saveLocal(){
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify({ items: state.localItems, deleted: state.deleted }));
+    } catch(e){ toast('本地存储写入失败（可能已满或被禁用）'); }
+  }
+  function pendingCount(){
+    var n = Object.keys(state.localItems).length;
+    // 删除远端条目也算改动
+    state.deleted.forEach(function(id){
+      if (state.remote.some(function(r){ return r.id === id; })) n++;
+    });
+    return n;
+  }
+
+  // ── 合并出当前展示列表 ────────────────────
+  function mergedList(){
+    var out = [];
+    state.remote.forEach(function(r){
+      if (state.deleted.indexOf(r.id) !== -1) return;
+      if (state.localItems[r.id]) {
+        var it = Object.assign({}, r, state.localItems[r.id]);
+        it._local = 'edit';
+        out.push(it);
+      } else {
+        out.push(Object.assign({}, r));
+      }
+    });
+    Object.keys(state.localItems).forEach(function(id){
+      var inRemote = state.remote.some(function(r){ return r.id === id; });
+      if (!inRemote) {
+        var it = Object.assign({}, state.localItems[id]);
+        it._local = 'new';
+        out.push(it);
+      }
+    });
+    out.sort(function(a,b){
+      var pa = PRIORITY_ORDER[a.priority] ?? 1, pb = PRIORITY_ORDER[b.priority] ?? 1;
+      if (a.status !== b.status) {
+        var so = { todo:0, doing:1, done:2 };
+        if (so[a.status] !== so[b.status]) return so[a.status] - so[b.status];
+      }
+      if (pa !== pb) return pa - pb;
+      return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+    });
+    return out;
+  }
+
+  // ── 渲染 ─────────────────────────────────
+  function render(){
+    var list = mergedList();
+    var shown = state.filter === 'all' ? list : list.filter(function(i){ return i.status === state.filter; });
+    grid.innerHTML = '';
+    empty.hidden = list.length > 0;
+    if (shown.length === 0 && list.length > 0) {
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">这个状态下没有卡片。</div>';
+    }
+    shown.forEach(function(item){
+      var el = document.createElement('article');
+      el.className = 'item' + (item.status === 'done' ? ' done' : '');
+      var note = item.note ? '<p class="note">' + esc(item.note) + '</p>' : '';
+      var badge = item._local ? '<span class="badge">' + (item._local === 'new' ? '本机新增' : '待归档') + '</span>' : '';
+      el.innerHTML =
+        '<div class="item-top">' +
+          '<span class="dot ' + esc(item.priority || 'mid') + '"></span>' +
+          '<span class="title">' + esc(item.title) + '</span>' +
+        '</div>' +
+        note +
+        '<div class="meta">' +
+          '<button class="pill ' + esc(item.status) + '" data-act="cycle">' + STATUS_TEXT[item.status] + '</button>' +
+          badge +
+          '<span>' + esc(item.createdAt || '') + '</span>' +
+          '<span class="acts">' +
+            '<button data-act="edit">编辑</button>' +
+            '<button class="del" data-act="del">删除</button>' +
+          '</span>' +
+        '</div>';
+      el.addEventListener('click', function(ev){
+        var btn = ev.target.closest('[data-act]');
+        if (!btn) return;
+        var act = btn.getAttribute('data-act');
+        if (act === 'cycle') cycleStatus(item);
+        if (act === 'edit') openDialog(item);
+        if (act === 'del') del(item);
+      });
+      grid.appendChild(el);
+    });
+    var n = pendingCount();
+    $('pendingCount').textContent = n;
+    $('pendingBar').classList.toggle('on', n > 0);
+    $('exportBtn').disabled = false;
+  }
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  // ── 操作 ─────────────────────────────────
+  function uid(){
+    var d = new Date();
+    var ymd = d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+    return 'idea-' + ymd + '-' + Math.random().toString(36).slice(2,6);
+  }
+  function blank(){
+    var d = new Date();
+    var ymd = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    return { id: uid(), title: '', note: '', status: 'todo', priority: 'mid', createdAt: ymd };
+  }
+  function openDialog(item){
+    state.editingId = item ? item.id : null;
+    var base = item || blank();
+    $('dlgTitle').textContent = item ? '编辑卡片' : '新增卡片';
+    $('fTitle').value = base.title || '';
+    $('fNote').value = base.note || '';
+    $('fStatus').value = base.status || 'todo';
+    $('fPriority').value = base.priority || 'mid';
+    $('dlg').showModal();
+    setTimeout(function(){ $('fTitle').focus(); }, 30);
+    state._draft = base;
+  }
+  function saveFromDialog(){
+    var title = $('fTitle').value.trim();
+    if (!title) { $('fTitle').focus(); return false; }
+    var base = state._draft || blank();
+    var item = {
+      id: base.id,
+      title: title,
+      note: $('fNote').value.trim(),
+      status: $('fStatus').value,
+      priority: $('fPriority').value,
+      createdAt: base.createdAt || new Date().toISOString().slice(0,10)
+    };
+    if (item.status === 'done' && !item.doneAt) item.doneAt = new Date().toISOString().slice(0,10);
+    state.localItems[item.id] = item;
+    saveLocal(); render(); toast('已保存到本机，记得导出归档');
+    return true;
+  }
+  function cycleStatus(item){
+    var order = ['todo','doing','done'];
+    var next = order[(order.indexOf(item.status) + 1) % order.length];
+    var target = Object.assign({}, state.localItems[item.id] || item);
+    target.status = next;
+    if (next === 'done') target.doneAt = new Date().toISOString().slice(0,10);
+    else delete target.doneAt;
+    state.localItems[item.id] = target;
+    saveLocal(); render();
+  }
+  function del(item){
+    if (!confirm('删除「' + item.title + '」？' + (item._local ? '（本机草稿，可直接删除）' : '（远端条目，删除后需导出并提交才会生效）'))) return;
+    var inRemote = state.remote.some(function(r){ return r.id === item.id; });
+    delete state.localItems[item.id];
+    if (inRemote && state.deleted.indexOf(item.id) === -1) state.deleted.push(item.id);
+    saveLocal(); render(); toast('已删除，记得导出归档');
+  }
+
+  // ── 导出 / 导入 ───────────────────────────
+  function buildExport(){
+    var list = mergedList().map(function(i){
+      var o = {
+        id: i.id, title: i.title, note: i.note || '',
+        status: i.status, priority: i.priority, createdAt: i.createdAt
+      };
+      if (i.doneAt) o.doneAt = i.doneAt;
+      return o;
+    });
+    return {
+      version: 1,
+      updated: new Date().toISOString(),
+      items: list
+    };
+  }
+  function doExport(){
+    var data = buildExport();
+    var name = 'ideas-' + new Date().toISOString().slice(0,10) + '.json';
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    toast('已导出 ' + data.items.length + ' 条，把它发给我即可归档');
+  }
+  function doImport(file){
+    var fr = new FileReader();
+    fr.onload = function(){
+      try {
+        var d = JSON.parse(fr.result);
+        var items = Array.isArray(d) ? d : (d.items || []);
+        if (!items.length) { toast('文件里没有条目'); return; }
+        var n = 0;
+        items.forEach(function(it){
+          if (!it || !it.title) return;
+          var id = it.id || uid();
+          state.localItems[id] = {
+            id: id, title: it.title, note: it.note || '',
+            status: it.status || 'todo', priority: it.priority || 'mid',
+            createdAt: it.createdAt || new Date().toISOString().slice(0,10)
+          };
+          n++;
+        });
+        saveLocal(); render(); toast('已导入 ' + n + ' 条到本机');
+      } catch(e){ toast('解析失败：不是合法的 JSON'); }
+    };
+    fr.readAsText(file);
+  }
+
+  // ── 事件绑定 ─────────────────────────────
+  $('addBtn').addEventListener('click', function(){ openDialog(null); });
+  $('dlgCancel').addEventListener('click', function(){ $('dlg').close(); });
+  $('dlgForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (saveFromDialog()) $('dlg').close();
+  });
+  $('tabs').addEventListener('click', function(ev){
+    var b = ev.target.closest('button[data-f]');
+    if (!b) return;
+    state.filter = b.getAttribute('data-f');
+    Array.prototype.forEach.call($('tabs').children, function(x){ x.classList.toggle('on', x === b); });
+    render();
+  });
+  $('exportBtn').addEventListener('click', doExport);
+  $('exportInline').addEventListener('click', doExport);
+  $('importBtn').addEventListener('click', function(){ $('fileInput').click(); });
+  $('fileInput').addEventListener('change', function(ev){
+    if (ev.target.files && ev.target.files[0]) doImport(ev.target.files[0]);
+    ev.target.value = '';
+  });
+
+  // 主题
+  var root = document.documentElement, icons = { auto:'◐', light:'☀', dark:'☾' };
+  var savedTheme = localStorage.getItem('theme');
+  if (savedTheme) root.dataset.theme = savedTheme;
+  $('themeBtn').textContent = icons[root.dataset.theme || 'auto'];
+  $('themeBtn').addEventListener('click', function(){
+    var cur = root.dataset.theme || 'auto';
+    var next = cur === 'auto' ? 'light' : cur === 'light' ? 'dark' : 'auto';
+    root.dataset.theme = next;
+    localStorage.setItem('theme', next);
+    $('themeBtn').textContent = icons[next];
+  });
+
+  var toastTimer;
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2600);
+  }
+
+  // ── 启动：先拉远端数据 ────────────────────
+  loadLocal();
+  render();
+  fetch(DATA_URL + '?v=' + Date.now(), { cache: 'no-store' })
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(d){
+      state.remote = (d.items || []).map(function(i){ return Object.assign({}, i); });
+      state.loaded = true;
+      render();
+    })
+    .catch(function(){
+      toast('远端数据读取失败，当前只显示本机草稿');
+      render();
+    });
+})();
+</script>
+</body>
+</html>

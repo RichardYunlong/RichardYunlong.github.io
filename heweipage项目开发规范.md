@@ -189,11 +189,18 @@ D:\hewei\heweipage
 ├── .gitignore              # 忽略凭据与本地文件
 ├── .nojekyll               # 关闭 Jekyll 处理
 ├── .gh-token.txt           # GitHub Token（禁止提交）
+├── heweipage项目开发规范.md  # 本文档
+├── data\
+│   └── ideas.json          # 待开发功能归档数据（公开、版本化）
+├── ideas\
+│   └── index.html          # 待开发功能页（本地草稿 + 导入导出）
+├── demo\
+│   ├── index.html          # 星尘版主题预览页
+│   └── assets\hero-poster.jpg
 ├── tools\
 │   └── push.ps1            # 通过 GitHub API 推送（绕过被阻断的 github.com）
-├── tests\
-│   └── push-check.txt      # 发布通道连通性测试文件
-└── heweipage项目开发规范.md  # 本文档
+└── tests\
+    └── push-check.txt      # 发布通道连通性测试文件
 ```
 
 ### 8.2 发布通道（重要）
@@ -231,6 +238,52 @@ pwsh -File .\tools\push.ps1                    # 推送到 GitHub
 - 每次发布后必须实测线上地址返回 200，并核对页面标题/关键文案是否正确
 - 新增页面不得破坏已上线的页面与地址
 - 凭据文件必须始终被 `.gitignore` 命中（`git check-ignore .gh-token.txt` 有输出）
+
+### 8.5 待开发功能数据规范（`data/ideas.json`）
+
+站点需要「记录灵感 → 逐个实现」的能力，但 Pages 无法在页面里写文件，因此采用**双层存储**：
+
+| 层 | 载体 | 特性 |
+|---|---|---|
+| 即时层 | 浏览器 `localStorage`，键名 `heweipage.ideas.v1` | 新增/编辑立刻生效，离线可用；仅本机、清缓存即丢 |
+| 归档层 | 仓库 `data/ideas.json` | 公开、版本化、跨设备可见；由 `tools/push.ps1` 提交 |
+
+**写入流程**：页面记录 → 点「导出 JSON」下载 → 交由维护者提交进仓库 → Pages 重建 → 全端可见。
+
+**数据结构**
+
+```json
+{
+  "version": 1,
+  "updated": "2026-12-30T00:00:00+08:00",
+  "items": [
+    {
+      "id": "idea-20261230-001",
+      "title": "卡片标题（必填，≤60 字）",
+      "note": "说明（可空，≤600 字）",
+      "status": "todo | doing | done",
+      "priority": "high | mid | low",
+      "createdAt": "2026-12-30",
+      "doneAt": "2026-12-31"
+    }
+  ]
+}
+```
+
+**字段规则**
+
+- `id` 唯一，格式 `idea-YYYYMMDD-XXXX`，创建后不再变更
+- `status` 三态流转：`todo → doing → done`，循环切换
+- `priority` 仅三档，影响排序（high 先于 mid 先于 low）
+- `doneAt` 仅在状态为 `done` 时写入
+- 归档数据**对全网公开**：不得写入未公开作品名、合作方、私密计划等敏感内容
+- 条目规模预期为几十至几百条，单文件体积远低于阈值，无需拆分
+
+**界面约束**
+
+- 页面路径 `/ideas/`，加 `noindex`，不参与搜索收录
+- 本地草稿必须有可视提示（「本机新增 / 待归档」徽标 + 未归档条数横幅），避免误以为已同步
+- 删除远端条目属于待提交改动，需导出后才在归档层生效
 
 ---
 

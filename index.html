@@ -155,6 +155,13 @@
     transition: .2s ease;
   }
   .card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .card-link { display: block; text-decoration: none; color: inherit; }
+  .card-link h3 { display: flex; align-items: center; gap: 6px; }
+  .card-link .arrow { margin-left: auto; color: var(--text-soft); font-size: 13px; transition: .18s; }
+  .card-link:hover .arrow { color: var(--accent); transform: translate(2px, -2px); }
+  .card-link .go { display: inline-block; margin-top: 2px; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+  .what a { color: inherit; text-decoration: none; }
+  .what a:hover { color: var(--accent); text-decoration: underline; }
   .card h3 { margin: 0 0 6px; font-size: 16px; letter-spacing: -.01em; }
   .card p { margin: 0; color: var(--text-soft); font-size: 14.5px; }
   .card .kicker { font-size: 12px; color: var(--accent); font-weight: 600; letter-spacing: .04em; margin-bottom: 8px; }
@@ -274,11 +281,12 @@
   <section id="about" class="reveal">
     <p class="sec-title">关于</p>
     <div class="cards two">
-      <div class="card" id="create">
+      <a class="card card-link" id="create" href="https://fanqienovel.com/page/7474974088004389950" target="_blank" rel="noopener">
         <div class="kicker">创作</div>
-        <h3>玄幻长篇</h3>
-        <p>已完成一部 130 万字作品，正在推进千万字级的长篇计划，题材围绕修行体系与世界观搭建。</p>
-      </div>
+        <h3>玄幻长篇《云龙战神》<span class="arrow">↗</span></h3>
+        <p>已完成一部 130 万字作品，正在推进千万字级的连载计划，题材围绕修行体系与世界观搭建。</p>
+        <span class="go">番茄小说 · 在线阅读</span>
+      </a>
       <div class="card">
         <div class="kicker">开发</div>
         <h3>本地工具链</h3>
@@ -305,7 +313,7 @@
     <ul class="list works">
       <li>
         <span class="when">长篇</span>
-        <span class="what"><b>玄幻长篇</b><span>已完成一部 130 万字作品，正在推进千万字级的连载计划。</span></span>
+        <span class="what"><b><a href="https://fanqienovel.com/page/7474974088004389950" target="_blank" rel="noopener">玄幻长篇《云龙战神》 ↗</a></b><span>已完成一部 130 万字作品，可在番茄小说在线阅读。</span></span>
       </li>
       <li>
         <span class="when">制作中</span>

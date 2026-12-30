@@ -170,6 +170,33 @@
   ul.list .what b { font-weight: 600; }
   ul.list .what span { color: var(--text-soft); font-size: 14px; display: block; }
 
+  /* ── 项目卡片 / 待开发 ─────────────────── */
+  .muted { color: var(--text-soft); font-size: 14px; margin: 0; }
+  .sec-title.split { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .sec-title.split .more { margin: 0; }
+  .more { color: var(--accent); text-decoration: none; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; }
+  .more:hover { text-decoration: underline; }
+  .proj-grid { margin: 0; }
+  .proj { display: block; text-decoration: none; color: inherit; }
+  .proj h3 {
+    display: flex; align-items: center; gap: 8px;
+    margin: 0 0 6px; font-size: 15px; font-weight: 640; letter-spacing: -.01em;
+    word-break: break-word;
+  }
+  .proj h3 .arrow { margin-left: auto; color: var(--text-soft); font-size: 13px; transition: .18s; }
+  .proj:hover h3 .arrow { color: var(--accent); transform: translate(2px, -2px); }
+  .proj p { margin: 0 0 12px; color: var(--text-soft); font-size: 13.8px; line-height: 1.65; }
+  .proj .meta { display: flex; align-items: center; gap: 14px; font-size: 12.5px; color: var(--text-soft); }
+  .proj .meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .lang-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .pill {
+    display: inline-flex; align-items: center; padding: 2px 9px;
+    border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap;
+  }
+  .pill.todo { color: var(--text-soft); background: var(--bg-soft); }
+  .pill.doing { color: var(--accent); background: var(--accent-soft); }
+  .pill.done { color: #15a05a; background: rgba(21, 160, 90, .13); }
+
   /* ── 页脚 ───────────────────────────── */
   footer {
     margin-top: 34px; padding: 26px 0 44px;
@@ -246,20 +273,17 @@
 
   <!-- ══ 在做的事 ══ -->
   <section id="work" class="reveal">
-    <p class="sec-title">在做的事</p>
-    <ul class="list">
-      <li>
-        <span class="when">进行中</span>
-        <span class="what"><b>长篇玄幻创作</b><span>百万字级连载，配套自建的资料库与人物档案体系。</span></span>
-      </li>
-      <li>
-        <span class="when">持续迭代</span>
-        <span class="what"><b>本地工作台《我的世界》</b><span>追剧、图鉴、写作、星档等模块，Windows / macOS / Linux 本地运行。</span></span>
-      </li>
-      <li>
-        <span class="when">实验</span>
-        <span class="what"><b>AI 漫剧与自动化流程</b><span>把小说文本转成分镜、出图、配音、成片的一体化管线。</span></span>
-      </li>
+    <p class="sec-title">在做的事 · GitHub 项目</p>
+    <div class="cards two proj-grid" id="projGrid">
+      <p class="muted">正在读取项目列表…</p>
+    </div>
+
+    <p class="sec-title split">
+      <span>待开发</span>
+      <a class="more" href="/ideas/">全部清单 →</a>
+    </p>
+    <ul class="list" id="ideaList">
+      <li class="muted">正在读取待开发清单…</li>
     </ul>
   </section>
 
@@ -271,10 +295,9 @@
         <h3>GitHub</h3>
         <p>@RichardYunlong</p>
       </a>
-      <!-- 换成你自己的邮箱 -->
-      <a class="card" href="mailto:hello@example.com" style="text-decoration:none;color:inherit">
+      <a class="card" href="mailto:hewei200685@hotmail.com" style="text-decoration:none;color:inherit">
         <h3>邮箱</h3>
-        <p>hello@example.com</p>
+        <p>hewei200685@hotmail.com</p>
       </a>
     </div>
   </section>
@@ -322,6 +345,52 @@
     items.forEach((el) => io.observe(el));
   } else {
     items.forEach((el) => el.classList.add('in'));
+  }
+
+  // ── 在做的事：GitHub 项目 + 待开发清单 ────────────
+  const LANG_COLOR = { Python: '#3572A5', JavaScript: '#f1e05a', TypeScript: '#3178c6', Java: '#b07219', HTML: '#e34c26', CSS: '#563d7c', Vue: '#41b883', Go: '#00ADD8', Rust: '#dea584', Shell: '#89e051' };
+  const STATUS_TEXT = { todo: '待开发', doing: '进行中', done: '已实现' };
+  const PRIO = { high: 0, mid: 1, low: 2 };
+  const escHtml = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const projGrid = document.getElementById('projGrid');
+  const ideaList = document.getElementById('ideaList');
+
+  if (projGrid) {
+    fetch('/data/projects.json', { cache: 'no-store' })
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((d) => {
+        const list = (d.projects || []).filter((p) => p && p.name);
+        if (!list.length) throw new Error('empty');
+        projGrid.innerHTML = list.map((p) => {
+          const color = LANG_COLOR[p.lang] || 'var(--text-soft)';
+          const stars = p.stars > 0 ? '<span>★ ' + p.stars + '</span>' : '';
+          return '<a class="card proj" href="' + escHtml(p.url) + '" target="_blank" rel="noopener">'
+            + '<h3>' + escHtml(p.name) + '<span class="arrow">↗</span></h3>'
+            + '<p>' + escHtml(p.desc || '') + '</p>'
+            + '<div class="meta"><span><i class="lang-dot" style="background:' + color + '"></i>' + escHtml(p.lang || '') + '</span>' + stars + '</div>'
+            + '</a>';
+        }).join('');
+      })
+      .catch(() => { projGrid.innerHTML = '<p class="muted">项目列表暂时读取不到，稍后刷新试试。</p>'; });
+  }
+
+  if (ideaList) {
+    fetch('/data/ideas.json', { cache: 'no-store' })
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((d) => {
+        const all = (d.items || []).filter((i) => i && i.title);
+        const open = all.filter((i) => i.status !== 'done');
+        if (!open.length) { ideaList.innerHTML = '<li class="muted">暂无待开发条目，去清单里记一条 →</li>'; return; }
+        open.sort((a, b) => (PRIO[a.priority] ?? 1) - (PRIO[b.priority] ?? 1));
+        ideaList.innerHTML = open.slice(0, 5).map((i) => {
+          const raw = (i.note || '').trim();
+          const note = raw ? escHtml(raw.length > 52 ? raw.slice(0, 52) + '…' : raw) : '';
+          return '<li><span class="when" style="min-width:62px"><span class="pill ' + escHtml(i.status) + '">'
+            + (STATUS_TEXT[i.status] || '待开发') + '</span></span>'
+            + '<span class="what"><b>' + escHtml(i.title) + '</b>' + (note ? '<span>' + note + '</span>' : '') + '</span></li>';
+        }).join('');
+      })
+      .catch(() => { ideaList.innerHTML = '<li class="muted">待开发清单暂时读取不到，稍后刷新试试。</li>'; });
   }
 </script>
 </body>

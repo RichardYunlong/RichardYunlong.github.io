@@ -261,6 +261,8 @@ pwsh -File .\tools\push.ps1                    # 推送到 GitHub
 
 ### 8.5 待开发功能数据规范（`data/ideas.json`）
 
+
+
 站点需要「记录灵感 → 逐个实现」的能力，但 Pages 无法在页面里写文件，因此采用**双层存储**：
 
 | 层 | 载体 | 特性 |
@@ -304,6 +306,34 @@ pwsh -File .\tools\push.ps1                    # 推送到 GitHub
 - 页面路径 `/ideas/`，加 `noindex`，不参与搜索收录
 - 本地草稿必须有可视提示（「本机新增 / 待归档」徽标 + 未归档条数横幅），避免误以为已同步
 - 删除远端条目属于待提交改动，需导出后才在归档层生效
+
+### 8.6 项目数据规范（`data/projects.json`）
+
+首页「在做的事 · GitHub 项目」区块的数据源。字段取自 GitHub 仓库真实信息，简介优先用仓库 description，没有 description 时从该仓库 README 的首个标题/首段提炼（**不得凭项目名猜测内容**）。
+
+```json
+{
+  "version": 1,
+  "updated": "2026-12-30T00:00:00+08:00",
+  "projects": [
+    {
+      "name": "仓库名",
+      "desc": "一句话简介（≤60 字，来自 description 或 README）",
+      "lang": "主语言",
+      "stars": 0,
+      "url": "https://github.com/RichardYunlong/仓库名"
+    }
+  ]
+}
+```
+
+**规则**
+
+- 新增或改名仓库后需同步刷新本文件，否则首页看不到
+- `desc` 必须是可验证的描述，不写预期与宣传语
+- 排序按维护者主观重要性，不按 star 或时间自动排
+- 页面渲染失败时展示兜底提示，不允许空白区块
+- 本文件是快照，不是实时接口（避免触发 GitHub API 每小时 60 次的限流）
 
 ---
 

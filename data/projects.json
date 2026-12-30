@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "updated": "2026-12-30T00:00:00+08:00",
+  "projects": [
+    {
+      "name": "CDAutoTest",
+      "desc": "接口自动化测试工具，源于一次上线事故后的测试体系重建。",
+      "lang": "Java",
+      "stars": 1,
+      "url": "https://github.com/RichardYunlong/CDAutoTest"
+    },
+    {
+      "name": "erp-ai-automation",
+      "desc": "ERP 智能自动化测试框架，基于 Playwright，含智能元素定位与可视化报告。",
+      "lang": "JavaScript",
+      "stars": 1,
+      "url": "https://github.com/RichardYunlong/erp-ai-automation"
+    },
+    {
+      "name": "cdanalyzer-agent-skill",
+      "desc": "龙析：AI 代码质量分析工具，自动审查并生成报告。",
+      "lang": "Python",
+      "stars": 1,
+      "url": "https://github.com/RichardYunlong/cdanalyzer-agent-skill"
+    },
+    {
+      "name": "sys-tina",
+      "desc": "Sys-Tina：系统监控机器人，资源超阈值时用悬浮窗与语音播报预警。",
+      "lang": "Python",
+      "stars": 1,
+      "url": "https://github.com/RichardYunlong/sys-tina"
+    },
+    {
+      "name": "cdconstructionop-agent-skill",
+      "desc": "龙建商机：面向建筑行业的 AI Agent，按方向与客户类型自动生成商机分析报告。",
+      "lang": "Python",
+      "stars": 1,
+      "url": "https://github.com/RichardYunlong/cdconstructionop-agent-skill"
+    },
+    {
+      "name": "cddelivery-assistant",
+      "desc": "龙运：无人机运输路线智能规划，面向物流配送与应急物资场景。",
+      "lang": "Python",
+      "stars": 1,
+      "url": "https://github.com/RichardYunlong/cddelivery-assistant"
+    },
+    {
+      "name": "cddivination-agent-mcp",
+      "desc": "龙乾：MCP 协议服务器，提供起名、预测等功能，可接入任意 MCP 客户端。",
+      "lang": "Python",
+      "stars": 1,
+      "url": "https://github.com/RichardYunlong/cddivination-agent-mcp"
+    },
+    {
+      "name": "my-agent-2026",
+      "desc": "我的助理 2026：基于通义千问与 LangChain 的 Agent 实验项目。",
+      "lang": "Python",
+      "stars": 1,
+      "url": "https://github.com/RichardYunlong/my-agent-2026"
+    },
+    {
+      "name": "RichardYunlong.github.io",
+      "desc": "本站源码：单文件静态站，托管在 GitHub Pages。",
+      "lang": "HTML",
+      "stars": 0,
+      "url": "https://github.com/RichardYunlong/RichardYunlong.github.io"
+    }
+  ]
+}

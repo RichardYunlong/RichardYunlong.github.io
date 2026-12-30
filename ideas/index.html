@@ -48,7 +48,7 @@
   header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
   .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:640;font-size:15px}
-  .mark{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:700;background:linear-gradient(135deg,#2563eb,#8b5cf6)}
+  .mark{width:28px;height:28px;border-radius:9px;object-fit:cover;display:block;box-shadow:0 1px 6px rgba(0,0,0,.22)}
   .nav-r{display:flex;align-items:center;gap:6px}
   .nav-r a,.icon-btn{font-size:13.5px;color:var(--soft);text-decoration:none;padding:7px 11px;border-radius:9px;border:1px solid transparent;background:none;cursor:pointer;transition:.18s}
   .nav-r a:hover,.icon-btn:hover{color:var(--text);background:var(--line-2)}
@@ -127,7 +127,7 @@
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="/"><span class="mark">H</span><span>HeWei · Richard</span></a>
+    <a class="brand" href="/"><img class="mark" src="/assets/icon-192.png" width="28" height="28" alt="RichardYunlong"><span>Richard·Yunlong</span></a>
     <div class="nav-r">
       <a href="/">首页</a>
       <a href="/#work">在做的事</a>

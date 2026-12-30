@@ -86,8 +86,7 @@
   }
   .mark {
     width: 30px; height: 30px; border-radius: 9px;
-    display: grid; place-items: center; font-size: 14px; font-weight: 700; color: #fff;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    object-fit: cover; display: block;
     box-shadow: 0 0 24px rgba(92, 157, 255, .35);
   }
   .nav-links { display: flex; gap: 2px; align-items: center; }
@@ -278,7 +277,7 @@
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><span class="mark">H</span><span>HeWei · Richard</span></a>
+    <a class="brand" href="#top"><img class="mark" src="/assets/icon-192.png" width="30" height="30" alt="RichardYunlong"><span>Richard·Yunlong</span></a>
     <nav class="nav-links">
       <a href="#work">在做的事</a>
       <a href="#shows">作品</a>

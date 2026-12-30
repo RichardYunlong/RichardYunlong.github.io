@@ -408,7 +408,7 @@
     heroVideo.addEventListener('error', hideHero, true);
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion || window.matchMedia('(max-width: 768px)').matches) {
-      hideHero();
+      // 窄屏或减少动效：不加载视频，保留 poster 静帧当背景
     } else {
       const kick = () => {
         try {

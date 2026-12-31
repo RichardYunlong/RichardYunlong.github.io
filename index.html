@@ -433,14 +433,11 @@
   .shot-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
   @media (max-width: 520px) { .shot-grid { grid-template-columns: repeat(6, 1fr); } }
   .shot {
-    position: relative; aspect-ratio: 140 / 280; border-radius: 6px; overflow: hidden;
-    border: 1px solid var(--line);
-    background:
-      repeating-linear-gradient(45deg, color-mix(in srgb, var(--text-soft) 9%, transparent) 0 5px, transparent 5px 10px),
-      var(--bg-soft);
+    position: relative; margin: 0; aspect-ratio: 140 / 280; min-width: 0; border-radius: 6px; overflow: hidden;
+    border: 1px solid var(--line); background: var(--bg-soft);
     display: block;
   }
-  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
   .shot span {
     position: absolute; left: 4px; bottom: 3px; font-size: 9px; letter-spacing: .04em;
     color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.85); opacity: .80;
@@ -693,7 +690,7 @@
   <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="skillTitle">
     <button class="modal-x" type="button" data-close-skill aria-label="关闭">✕</button>
     <h2 id="skillTitle">能力 · skill：根据基本信息图生成想要的技能视频</h2>
-    <p class="sub">三个区域：看示例、读要点、拿文件。</p>
+    <p class="sub">三个区域：看示例、读要点、拿工具。</p>
 
     <!-- 上：16 张基本信息图（占位） -->
     <div class="gen-sec">

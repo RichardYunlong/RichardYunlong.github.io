@@ -203,6 +203,11 @@
   }
   .cards { display: grid; gap: 12px; }
   @media (min-width: 620px) { .cards.two { grid-template-columns: 1fr 1fr; } }
+  /* 关于区：开发在左，右列上下叠「技能 / 创作」 */
+  .about-grid { align-items: stretch; }
+  .about-side { display: grid; gap: 12px; }
+  .about-side > * { height: 100%; }
+  @media (min-width: 720px) { .about-grid { grid-template-columns: 1fr 1fr; } }
   .card {
     background: var(--card); border: 1px solid var(--line);
     border-radius: 14px; padding: 20px; box-shadow: var(--shadow);
@@ -487,25 +492,27 @@
   <!-- ══ 关于 ══ -->
   <section id="about" class="reveal">
     <p class="sec-title">关于</p>
-    <div class="cards two">
-      <a class="card card-link" id="create" href="https://fanqienovel.com/page/7474974088004389950" target="_blank" rel="noopener">
-        <div class="kicker">创作</div>
-        <h3>玄幻长篇《云龙战神》<span class="arrow">↗</span></h3>
-        <p>已完成一部 130 万字作品，正在推进千万字级的连载计划，题材围绕修行体系与世界观搭建。</p>
-        <span class="go">番茄小说 · 在线阅读</span>
-      </a>
+    <div class="cards about-grid">
       <button class="card card-link card-btn" id="toolchainCard" type="button">
         <div class="kicker">开发</div>
         <h3>本地工具链<span class="arrow">↗</span></h3>
         <p>搭一个架子，然后创造一个属于你自己的世界。我自己实现了 追剧、图鉴、美食、影院、星档、写作等等能给自己带来情趣和快乐的功能。</p>
         <span class="go">生成一个属于我自己的模板网站</span>
       </button>
-      <button class="card card-link card-btn" id="skillCard" type="button">
-        <div class="kicker">能力</div>
-        <h3>skill<span class="arrow">↗</span></h3>
-        <p>根据基本信息图生成想要的技能视频</p>
-        <span class="go">了解并获取</span>
-      </button>
+      <div class="about-side">
+        <button class="card card-link card-btn" id="skillCard" type="button">
+          <div class="kicker">能力</div>
+          <h3>skill<span class="arrow">↗</span></h3>
+          <p>根据基本信息图生成想要的技能视频</p>
+          <span class="go">了解并获取</span>
+        </button>
+        <a class="card card-link" id="create" href="https://fanqienovel.com/page/7474974088004389950" target="_blank" rel="noopener">
+          <div class="kicker">创作</div>
+          <h3>玄幻长篇《云龙战神》<span class="arrow">↗</span></h3>
+          <p>已完成一部 130 万字作品，正在推进千万字级的连载计划，题材围绕修行体系与世界观搭建。</p>
+          <span class="go">番茄小说 · 在线阅读</span>
+        </a>
+      </div>
     </div>
   </section>
 

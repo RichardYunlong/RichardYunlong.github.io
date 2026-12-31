@@ -394,6 +394,7 @@
 
   /* 中：说明 */
   .gen-copy { margin: 0; color: var(--text-soft); font-size: 13.4px; line-height: 1.78; }
+  .gen-copy .em { color: var(--text); font-weight: 680; }
   .gen-copy .quote {
     display: block; margin: 9px 0; padding: 9px 12px; border-left: 2px solid var(--accent);
     background: var(--accent-soft); border-radius: 0 8px 8px 0; color: var(--text); font-size: 12.8px;
@@ -413,6 +414,21 @@
   }
   .file-row b { font-weight: 600; font-size: 13.4px; }
   .file-row small { margin-left: auto; color: var(--text-soft); font-size: 11.5px; white-space: nowrap; }
+  .file-row.is-placeholder { cursor: default; opacity: .72; }
+  .file-row.is-placeholder:hover { border-color: var(--line); background: var(--bg-soft); }
+
+  /* 16 格缩略图（占位） */
+  .shot-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+  @media (max-width: 520px) { .shot-grid { grid-template-columns: repeat(6, 1fr); } }
+  .shot {
+    position: relative; aspect-ratio: 140 / 280; border-radius: 6px; overflow: hidden;
+    border: 1px solid var(--line);
+    background:
+      repeating-linear-gradient(45deg, color-mix(in srgb, var(--text-soft) 9%, transparent) 0 5px, transparent 5px 10px),
+      var(--bg-soft);
+    display: grid; place-items: end center; padding-bottom: 5px;
+  }
+  .shot span { font-size: 9.5px; color: var(--text-soft); letter-spacing: .06em; }
   @media (prefers-reduced-motion: reduce) {
     .modal-panel { animation: none; }
     .chat.typing .caret { animation: none; opacity: 0; }
@@ -483,6 +499,12 @@
         <h3>本地工具链<span class="arrow">↗</span></h3>
         <p>搭一个架子，然后创造一个属于你自己的世界。我自己实现了 追剧、图鉴、美食、影院、星档、写作等等能给自己带来情趣和快乐的功能。</p>
         <span class="go">生成一个属于我自己的模板网站</span>
+      </button>
+      <button class="card card-link card-btn" id="skillCard" type="button">
+        <div class="kicker">能力</div>
+        <h3>skill<span class="arrow">↗</span></h3>
+        <p>根据基本信息图生成想要的技能视频</p>
+        <span class="go">了解并获取</span>
       </button>
     </div>
   </section>
@@ -620,6 +642,54 @@
         <a class="file-row" href="specs/标签管理规范.md" download><i>MD</i><b>标签管理规范</b><small>下载 ↓</small></a>
         <a class="file-row" href="specs/技术架构规范.md" download><i>MD</i><b>技术架构规范</b><small>下载 ↓</small></a>
         <a class="file-row" href="specs/前端设计规范.md" download><i>MD</i><b>前端设计规范</b><small>下载 ↓</small></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 二级窗体：能力 / skill ══ -->
+<div class="modal" id="skillModal" hidden>
+  <div class="modal-backdrop" data-close-skill></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="skillTitle">
+    <button class="modal-x" type="button" data-close-skill aria-label="关闭">✕</button>
+    <h2 id="skillTitle">能力 · skill：根据基本信息图生成想要的技能视频</h2>
+    <p class="sub">三个区域：看示例、读要点、拿文件。</p>
+
+    <!-- 上：16 张基本信息图（占位） -->
+    <div class="gen-sec">
+      <div class="shot-grid">
+        <div class="shot" title="占位图 01 · 140×280"><span>01</span></div>
+        <div class="shot" title="占位图 02 · 140×280"><span>02</span></div>
+        <div class="shot" title="占位图 03 · 140×280"><span>03</span></div>
+        <div class="shot" title="占位图 04 · 140×280"><span>04</span></div>
+        <div class="shot" title="占位图 05 · 140×280"><span>05</span></div>
+        <div class="shot" title="占位图 06 · 140×280"><span>06</span></div>
+        <div class="shot" title="占位图 07 · 140×280"><span>07</span></div>
+        <div class="shot" title="占位图 08 · 140×280"><span>08</span></div>
+        <div class="shot" title="占位图 09 · 140×280"><span>09</span></div>
+        <div class="shot" title="占位图 10 · 140×280"><span>10</span></div>
+        <div class="shot" title="占位图 11 · 140×280"><span>11</span></div>
+        <div class="shot" title="占位图 12 · 140×280"><span>12</span></div>
+        <div class="shot" title="占位图 13 · 140×280"><span>13</span></div>
+        <div class="shot" title="占位图 14 · 140×280"><span>14</span></div>
+        <div class="shot" title="占位图 15 · 140×280"><span>15</span></div>
+        <div class="shot" title="占位图 16 · 140×280"><span>16</span></div>
+      </div>
+    </div>
+
+    <!-- 中：说明 -->
+    <div class="gen-sec">
+      <p class="gen-copy">
+        想要为你喜欢的角色创建技能特效视频，首先要生成角色基本信息图片。如上面的例子，这样做的目的是确保角色形象的<span class="em">【统一性】</span>
+      </p>
+    </div>
+
+    <!-- 下：下载（占位链接） -->
+    <div class="gen-sec">
+      <div class="gen-files">
+        <span class="file-row is-placeholder"><i>MD</i><b>占位文件 01</b><small>占位链接 · 待替换</small></span>
+        <span class="file-row is-placeholder"><i>MD</i><b>占位文件 02</b><small>占位链接 · 待替换</small></span>
+        <span class="file-row is-placeholder"><i>MD</i><b>占位文件 03</b><small>占位链接 · 待替换</small></span>
       </div>
     </div>
   </div>
@@ -901,6 +971,29 @@
     genModal.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', close));
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !genModal.hidden) close();
+    });
+  }
+
+  // ── 二级窗体：能力 / skill ──
+  const skillModal = document.getElementById('skillModal');
+  const skillCard = document.getElementById('skillCard');
+  if (skillModal && skillCard) {
+    let skillFocus = null;
+    const openSkill = () => {
+      skillFocus = document.activeElement;
+      skillModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      skillModal.querySelector('.modal-x').focus({ preventScroll: true });
+    };
+    const closeSkill = () => {
+      skillModal.hidden = true;
+      document.body.style.overflow = '';
+      if (skillFocus && skillFocus.focus) skillFocus.focus({ preventScroll: true });
+    };
+    skillCard.addEventListener('click', openSkill);
+    skillModal.querySelectorAll('[data-close-skill]').forEach((el) => el.addEventListener('click', closeSkill));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !skillModal.hidden) closeSkill();
     });
   }
 </script>

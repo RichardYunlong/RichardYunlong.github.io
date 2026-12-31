@@ -32,8 +32,11 @@ git push origin main
 | `/ideas/` | 待开发功能清单（本地草稿 + 导入导出，`noindex`） |
 | `/data/ideas.json` | 待开发功能归档数据（公开、版本化） |
 | `/data/projects.json` | 首页「在做的事」项目数据（GitHub 仓库快照） |
-| `/assets/hero-loop.mp4` | 星云循环短片（H.264、无音轨、5 秒、16:9、720p）。首页背景已改为纯 CSS 星云 + Canvas 星尘，不再加载视频；此文件现由 `/demo/` 首屏使用 |
+| `/assets/hero-loop.mp4` | 早期星云循环短片（H.264、无音轨、5 秒、16:9、720p），现由 `/demo/` 首屏使用 |
 | `/assets/hero-poster.jpg` | 上述短片的封面图（`/demo/` 首屏视频层 poster） |
+| `/assets/starfield-bg.mp4` | 首页全窗口背景：星空/星云无缝循环（H.264、无音轨、4.5 秒、1280×720、约 363 KB），宽屏且未开启减少动效时播放 |
+| `/assets/starfield-poster.jpg` | 上述背景视频的海报帧（窄屏或减少动效时显示的静帧） |
+| `/specs/*.md` | 模板网站规范文件：标签管理规范、技术架构规范、前端设计规范，供首页「本地工具链」窗体下载 |
 
 `/ideas/` 的数据流程：页面里新增/编辑 → 存在浏览器 localStorage → 点「导出 JSON」下载 → 交给维护者执行 `tools/push.ps1` 提交进仓库 → 全端可见。字段与规则见 `heweipage项目开发规范.md` 第 8.5 节。
 

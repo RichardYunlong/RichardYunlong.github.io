@@ -1,38 +1,5 @@
 {
   "version": 1,
-  "updated": "2026-12-30T21:59:42+08:00",
-  "items": [
-    {
-      "id": "idea-20261230-001",
-      "title": "作品区接入真实视频",
-      "note": "首页 #shows 作品区已放《星云循环》真实短片（assets/hero-loop.mp4，5 秒 16:9 720p 无音轨，preload=none）。",
-      "status": "done",
-      "priority": "high",
-      "createdAt": "2026-12-30"
-    },
-    {
-      "id": "idea-20261230-002",
-      "title": "首页主题切换",
-      "note": "把纸感编辑风、星尘玻璃、瑞士网格做成可切换主题，CSS 变量 + data-theme，右上角按钮循环切换，选择记在 localStorage。",
-      "status": "doing",
-      "priority": "high",
-      "createdAt": "2026-12-30"
-    },
-    {
-      "id": "idea-20261230-003",
-      "title": "联系区接入真实邮箱",
-      "note": "已改为 hewei200685@hotmail.com，首页与 /demo 同步。",
-      "status": "done",
-      "priority": "mid",
-      "createdAt": "2026-12-30"
-    },
-    {
-      "id": "idea-20261230-004",
-      "title": "绑定自有域名",
-      "note": "目前地址是 richardyunlong.github.io。若要 hewei 相关的地址，需自备域名 + CNAME 文件，国内访问建议加 CDN。",
-      "status": "todo",
-      "priority": "low",
-      "createdAt": "2026-12-30"
-    }
-  ]
+  "updated": "2026-12-31T02:25:57.664Z",
+  "items": []
 }

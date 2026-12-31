@@ -29,8 +29,8 @@ git push origin main
 |---|---|
 | `/` | 站点首页（当前线上版，含 `#shows` 作品区） |
 | `/demo/` | 星尘版主题预览（视频首屏 + 星尘粒子 + 玻璃卡片，`noindex`） |
-| `/ideas/` | 待开发功能清单（本地草稿 + 导入导出，`noindex`） |
-| `/data/ideas.json` | 待开发功能归档数据（公开、版本化） |
+| `/ideas/` | 本地便签（灵感/待办清单，本地草稿 + 导入导出，`noindex`） |
+| `/data/ideas.json` | 本地便签归档数据（公开、版本化） |
 | `/data/projects.json` | 首页「在做的事」项目数据（GitHub 仓库快照） |
 | `/assets/hero-loop.mp4` | 早期星云循环短片（H.264、无音轨、5 秒、16:9、720p），现由 `/demo/` 首屏使用 |
 | `/assets/hero-poster.jpg` | 上述短片的封面图（`/demo/` 首屏视频层 poster） |

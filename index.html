@@ -235,7 +235,7 @@
   ul.list .what b { font-weight: 600; }
   ul.list .what span { color: var(--text-soft); font-size: 14px; display: block; }
 
-  /* ── 项目卡片 / 待开发 ─────────────────── */
+  /* ── 项目卡片 / 本地便签 ─────────────────── */
   .muted { color: var(--text-soft); font-size: 14px; margin: 0; }
   .sec-title.split { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   .sec-title.split .more { margin: 0; }
@@ -459,7 +459,7 @@
       <a href="/" class="on">首页</a>
       <a href="#work">在做的事</a>
       <a href="#shows">作品</a>
-      <a href="/ideas/">待开发</a>
+      <a href="/ideas/">本地便签</a>
       <a href="#links">联系</a>
       <button class="theme-btn" id="themeBtn" title="切换主题" aria-label="切换主题">◐</button>
     </nav>
@@ -568,11 +568,11 @@
     </div>
 
     <p class="sec-title split">
-      <span>待开发</span>
+      <span>本地便签</span>
       <a class="more" href="/ideas/">全部清单 →</a>
     </p>
     <ul class="list" id="ideaList">
-      <li class="muted">正在读取待开发清单…</li>
+      <li class="muted">正在读取本地便签…</li>
     </ul>
   </section>
 
@@ -836,7 +836,7 @@
     }
   }
 
-  // ── 在做的事：GitHub 项目 + 待开发清单 ────────────
+  // ── 在做的事：GitHub 项目 + 本地便签 ────────────
   const LANG_COLOR = { Python: '#3572A5', JavaScript: '#f1e05a', TypeScript: '#3178c6', Java: '#b07219', HTML: '#e34c26', CSS: '#563d7c', Vue: '#41b883', Go: '#00ADD8', Rust: '#dea584', Shell: '#89e051' };
   const STATUS_TEXT = { todo: '待开发', doing: '进行中', done: '已实现' };
   const PRIO = { high: 0, mid: 1, low: 2 };
@@ -869,7 +869,7 @@
       .then((d) => {
         const all = (d.items || []).filter((i) => i && i.title);
         const open = all.filter((i) => i.status !== 'done');
-        if (!open.length) { ideaList.innerHTML = '<li class="muted">暂无待开发条目，去清单里记一条 →</li>'; return; }
+        if (!open.length) { ideaList.innerHTML = '<li class="muted">暂无便签条目，去清单里记一条 →</li>'; return; }
         open.sort((a, b) => (PRIO[a.priority] ?? 1) - (PRIO[b.priority] ?? 1));
         ideaList.innerHTML = open.slice(0, 5).map((i) => {
           const raw = (i.note || '').trim();
@@ -879,7 +879,7 @@
             + '<span class="what"><b>' + escHtml(i.title) + '</b>' + (note ? '<span>' + note + '</span>' : '') + '</span></li>';
         }).join('');
       })
-      .catch(() => { ideaList.innerHTML = '<li class="muted">待开发清单暂时读取不到，稍后刷新试试。</li>'; });
+      .catch(() => { ideaList.innerHTML = '<li class="muted">本地便签暂时读取不到，稍后刷新试试。</li>'; });
   }
 
   // ── 二级窗体：模板网站生成引导 ──

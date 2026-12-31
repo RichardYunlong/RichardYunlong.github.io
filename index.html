@@ -425,7 +425,7 @@
     background: var(--accent-soft); border-radius: 4px; padding: 3px 5px;
   }
   .file-row b { font-weight: 600; font-size: 13.4px; }
-  .file-row small { margin-left: auto; color: var(--text-soft); font-size: 11.5px; white-space: nowrap; }
+  .file-row small { margin-left: auto; color: var(--text-soft); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .file-row.is-placeholder { cursor: default; opacity: .72; }
   .file-row.is-placeholder:hover { border-color: var(--line); background: var(--bg-soft); }
 
@@ -438,9 +438,13 @@
     background:
       repeating-linear-gradient(45deg, color-mix(in srgb, var(--text-soft) 9%, transparent) 0 5px, transparent 5px 10px),
       var(--bg-soft);
-    display: grid; place-items: end center; padding-bottom: 5px;
+    display: block;
   }
-  .shot span { font-size: 9.5px; color: var(--text-soft); letter-spacing: .06em; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+  .shot span {
+    position: absolute; left: 4px; bottom: 3px; font-size: 9px; letter-spacing: .04em;
+    color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.85); opacity: .80;
+  }
   @media (prefers-reduced-motion: reduce) {
     .modal-panel { animation: none; }
     .chat.typing .caret { animation: none; opacity: 0; }
@@ -694,22 +698,22 @@
     <!-- 上：16 张基本信息图（占位） -->
     <div class="gen-sec">
       <div class="shot-grid">
-        <div class="shot" title="占位图 01 · 140×280"><span>01</span></div>
-        <div class="shot" title="占位图 02 · 140×280"><span>02</span></div>
-        <div class="shot" title="占位图 03 · 140×280"><span>03</span></div>
-        <div class="shot" title="占位图 04 · 140×280"><span>04</span></div>
-        <div class="shot" title="占位图 05 · 140×280"><span>05</span></div>
-        <div class="shot" title="占位图 06 · 140×280"><span>06</span></div>
-        <div class="shot" title="占位图 07 · 140×280"><span>07</span></div>
-        <div class="shot" title="占位图 08 · 140×280"><span>08</span></div>
-        <div class="shot" title="占位图 09 · 140×280"><span>09</span></div>
-        <div class="shot" title="占位图 10 · 140×280"><span>10</span></div>
-        <div class="shot" title="占位图 11 · 140×280"><span>11</span></div>
-        <div class="shot" title="占位图 12 · 140×280"><span>12</span></div>
-        <div class="shot" title="占位图 13 · 140×280"><span>13</span></div>
-        <div class="shot" title="占位图 14 · 140×280"><span>14</span></div>
-        <div class="shot" title="占位图 15 · 140×280"><span>15</span></div>
-        <div class="shot" title="占位图 16 · 140×280"><span>16</span></div>
+        <figure class="shot" title="李载琳 · 正面全身（带背景）"><img src="assets/skill/01.jpg" alt="李载琳 正面全身 基本信息图 01" loading="lazy" width="200" height="300"><span>01</span></figure>
+        <figure class="shot" title="李载琳 · 右侧全身（带背景）"><img src="assets/skill/02.jpg" alt="李载琳 右侧全身 基本信息图 02" loading="lazy" width="200" height="300"><span>02</span></figure>
+        <figure class="shot" title="李载琳 · 左侧全身（带背景）"><img src="assets/skill/03.jpg" alt="李载琳 左侧全身 基本信息图 03" loading="lazy" width="200" height="300"><span>03</span></figure>
+        <figure class="shot" title="李载琳 · 背面全身（带背景）"><img src="assets/skill/04.jpg" alt="李载琳 背面全身 基本信息图 04" loading="lazy" width="200" height="300"><span>04</span></figure>
+        <figure class="shot" title="李载琳 · 面部正面（带背景）"><img src="assets/skill/05.jpg" alt="李载琳 面部正面 基本信息图 05" loading="lazy" width="200" height="300"><span>05</span></figure>
+        <figure class="shot" title="李载琳 · 面部右侧面（带背景）"><img src="assets/skill/06.jpg" alt="李载琳 面部右侧面 基本信息图 06" loading="lazy" width="200" height="300"><span>06</span></figure>
+        <figure class="shot" title="李载琳 · 面部左侧面（带背景）"><img src="assets/skill/07.jpg" alt="李载琳 面部左侧面 基本信息图 07" loading="lazy" width="200" height="300"><span>07</span></figure>
+        <figure class="shot" title="李载琳 · 头部背面（带背景）"><img src="assets/skill/08.jpg" alt="李载琳 头部背面 基本信息图 08" loading="lazy" width="200" height="300"><span>08</span></figure>
+        <figure class="shot" title="李载琳 · 正面全身（透明底）"><img src="assets/skill/09.jpg" alt="李载琳 正面全身 基本信息图 09" loading="lazy" width="200" height="300"><span>09</span></figure>
+        <figure class="shot" title="李载琳 · 右侧全身（透明底）"><img src="assets/skill/10.jpg" alt="李载琳 右侧全身 基本信息图 10" loading="lazy" width="200" height="300"><span>10</span></figure>
+        <figure class="shot" title="李载琳 · 左侧全身（透明底）"><img src="assets/skill/11.jpg" alt="李载琳 左侧全身 基本信息图 11" loading="lazy" width="200" height="300"><span>11</span></figure>
+        <figure class="shot" title="李载琳 · 背面全身（透明底）"><img src="assets/skill/12.jpg" alt="李载琳 背面全身 基本信息图 12" loading="lazy" width="200" height="300"><span>12</span></figure>
+        <figure class="shot" title="李载琳 · 面部正面（透明底）"><img src="assets/skill/13.jpg" alt="李载琳 面部正面 基本信息图 13" loading="lazy" width="200" height="300"><span>13</span></figure>
+        <figure class="shot" title="李载琳 · 面部右侧面（透明底）"><img src="assets/skill/14.jpg" alt="李载琳 面部右侧面 基本信息图 14" loading="lazy" width="200" height="300"><span>14</span></figure>
+        <figure class="shot" title="李载琳 · 面部左侧面（透明底）"><img src="assets/skill/15.jpg" alt="李载琳 面部左侧面 基本信息图 15" loading="lazy" width="200" height="300"><span>15</span></figure>
+        <figure class="shot" title="李载琳 · 头部背面（透明底）"><img src="assets/skill/16.jpg" alt="李载琳 头部背面 基本信息图 16" loading="lazy" width="200" height="300"><span>16</span></figure>
       </div>
     </div>
 
@@ -720,12 +724,10 @@
       </p>
     </div>
 
-    <!-- 下：下载（占位链接） -->
+    <!-- 下：一个链接 -->
     <div class="gen-sec">
       <div class="gen-files">
-        <span class="file-row is-placeholder"><i>MD</i><b>占位文件 01</b><small>占位链接 · 待替换</small></span>
-        <span class="file-row is-placeholder"><i>MD</i><b>占位文件 02</b><small>占位链接 · 待替换</small></span>
-        <span class="file-row is-placeholder"><i>MD</i><b>占位文件 03</b><small>占位链接 · 待替换</small></span>
+        <a class="file-row" href="https://github.com/RichardYunlong/technique-skill" target="_blank" rel="noopener"><i>GH</i><b>technique-skill</b><small>github.com/RichardYunlong/technique-skill ↗</small></a>
       </div>
     </div>
   </div>

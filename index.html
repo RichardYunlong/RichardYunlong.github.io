@@ -262,10 +262,23 @@
   .pill.doing { color: var(--accent); background: var(--accent-soft); }
   .pill.done { color: #15a05a; background: rgba(21, 160, 90, .13); }
 
-  /* ── 作品 ───────────────────────────── */
-  ul.list.works { margin-top: 2px; }
-  ul.list.works .placeholder .what b,
-  ul.list.works .placeholder .what span { color: var(--text-soft); }
+  /* ── 作品：视频卡 ───────────────────── */
+  .works-grid { display: grid; gap: 16px; margin-top: 2px; }
+  @media (min-width: 880px) { .works-grid { grid-template-columns: 1fr 1fr; } }
+  .work {
+    margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+  }
+  .work-body { padding: 13px 15px 12px; }
+  .work-head { display: flex; align-items: baseline; gap: 8px; }
+  .work-head .num { font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--accent); }
+  .work-head h3 { margin: 0; font-size: 14.5px; font-weight: 650; letter-spacing: -.01em; }
+  .work-head small { margin-left: auto; color: var(--text-soft); font-size: 11.5px; white-space: nowrap; }
+  .work-body p { margin: 6px 0 0; color: var(--text-soft); font-size: 13px; line-height: 1.68; }
+  .work-video {
+    display: block; width: 100%; aspect-ratio: 16 / 9; background: #05060a;
+    object-fit: contain; border-top: 1px solid var(--line);
+  }
 
   /* ── 页脚 ───────────────────────────── */
   footer {
@@ -478,20 +491,51 @@
   <section id="shows" class="reveal">
     <p class="sec-title">作品</p>
 
-    <ul class="list works">
-      <li class="placeholder">
-        <span class="when"><span class="pill todo">待接入</span></span>
-        <span class="what"><b>作品位 01</b><span>占位，内容待定。</span></span>
-      </li>
-      <li class="placeholder">
-        <span class="when"><span class="pill todo">待接入</span></span>
-        <span class="what"><b>作品位 02</b><span>占位，内容待定。</span></span>
-      </li>
-      <li class="placeholder">
-        <span class="when"><span class="pill todo">待接入</span></span>
-        <span class="what"><b>作品位 03</b><span>占位，内容待定。</span></span>
-      </li>
-    </ul>
+    <div class="works-grid">
+      <figure class="work">
+        <div class="work-body">
+          <div class="work-head"><span class="num">01</span><h3>玄衣术士 · 开场</h3><small>5.8s · 1080p</small></div>
+          <p>黑底单角色短片：玄衣术士张开双臂，金色气流从眉心贯到脚下，衣袍随势翻起。用作角色定妆与开场试片。</p>
+        </div>
+        <video class="work-video" controls preload="none" playsinline poster="works/01-intro.jpg">
+          <source src="works/01-intro.mp4" type="video/mp4">
+          你的浏览器不支持内嵌视频，<a href="works/01-intro.mp4">点此下载观看</a>。
+        </video>
+      </figure>
+
+      <figure class="work">
+        <div class="work-body">
+          <div class="work-head"><span class="num">02</span><h3>合金护卫</h3><small>6.6s · 1440p</small></div>
+          <p>浅灰西装的女性角色在绿幕前急速转身挥拳，裙摆与发丝带出残影。动作演示，尚未合成场景。</p>
+        </div>
+        <video class="work-video" controls preload="none" playsinline poster="works/02-guard.jpg">
+          <source src="works/02-guard.mp4" type="video/mp4">
+          你的浏览器不支持内嵌视频，<a href="works/02-guard.mp4">点此下载观看</a>。
+        </video>
+      </figure>
+
+      <figure class="work">
+        <div class="work-body">
+          <div class="work-head"><span class="num">03</span><h3>烈焰神枪</h3><small>6.6s · 1440p</small></div>
+          <p>高马尾少女横持燃烧的长枪，火焰沿枪身向前蔓延，枪尖拖出火光。武器特效试片。</p>
+        </div>
+        <video class="work-video" controls preload="none" playsinline poster="works/03-spear.jpg">
+          <source src="works/03-spear.mp4" type="video/mp4">
+          你的浏览器不支持内嵌视频，<a href="works/03-spear.mp4">点此下载观看</a>。
+        </video>
+      </figure>
+
+      <figure class="work">
+        <div class="work-body">
+          <div class="work-head"><span class="num">04</span><h3>天命女帝</h3><small>6.6s · 1440p</small></div>
+          <p>黑底金光：头戴冠冕的女帝在金色流光环绕中起舞，身后浮起成排金色符文。光效与符文演示。</p>
+        </div>
+        <video class="work-video" controls preload="none" playsinline poster="works/04-empress.jpg">
+          <source src="works/04-empress.mp4" type="video/mp4">
+          你的浏览器不支持内嵌视频，<a href="works/04-empress.mp4">点此下载观看</a>。
+        </video>
+      </figure>
+    </div>
   </section>
 
   <!-- ══ 在做的事 ══ -->

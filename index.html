@@ -311,6 +311,12 @@
     background: var(--card); color: inherit; border: 1px solid var(--line);
   }
   .card-btn:hover .arrow { color: var(--accent); transform: translate(2px, -2px); }
+  .card-btn .card-art {
+    display: block; width: 100%; margin-top: 14px; border-radius: 10px;
+    flex: 1 1 auto; min-height: 130px; max-height: 340px;
+    object-fit: cover; object-position: center 42%;
+    border: 1px solid var(--line);
+  }
 
   /* ── 二级窗体：模板网站生成引导 ── */
   .modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; }
@@ -499,6 +505,7 @@
         <h3>本地工具链<span class="arrow">↗</span></h3>
         <p>搭一个架子，然后创造一个属于你自己的世界。我自己实现了 追剧、图鉴、美食、影院、星档、写作等等能给自己带来情趣和快乐的功能。</p>
         <span class="go">生成一个属于我自己的模板网站</span>
+        <img class="card-art" src="assets/toolchain-art.jpg" alt="本地工具链配图：星空下的个人小世界工作台" loading="lazy" decoding="async">
       </button>
       <div class="about-side">
         <button class="card card-link card-btn" id="skillCard" type="button">

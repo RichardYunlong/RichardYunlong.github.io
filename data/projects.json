@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-30T00:00:00+08:00",
+  "updated": "2026-12-31T11:47:29+08:00",
   "projects": [
     {
       "name": "CDAutoTest",
@@ -8,6 +8,13 @@
       "lang": "Java",
       "stars": 1,
       "url": "https://github.com/RichardYunlong/CDAutoTest"
+    },
+    {
+      "name": "technique-skill",
+      "desc": "图生视频：把角色基本信息图转成功法/技能短片，即首页「能力·skill」那套流程的代码实现。",
+      "lang": "Python",
+      "stars": 0,
+      "url": "https://github.com/RichardYunlong/technique-skill"
     },
     {
       "name": "erp-ai-automation",
@@ -50,13 +57,6 @@
       "lang": "Python",
       "stars": 1,
       "url": "https://github.com/RichardYunlong/cddivination-agent-mcp"
-    },
-    {
-      "name": "my-agent-2026",
-      "desc": "我的助理 2026：基于通义千问与 LangChain 的 Agent 实验项目。",
-      "lang": "Python",
-      "stars": 1,
-      "url": "https://github.com/RichardYunlong/my-agent-2026"
     }
   ]
 }

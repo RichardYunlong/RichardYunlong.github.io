@@ -306,7 +306,8 @@
 
   /* ── 可点击卡片（本地工具链） ── */
   .card-btn {
-    display: block; width: 100%; text-align: left; font: inherit; cursor: pointer;
+    display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+    width: 100%; text-align: left; font: inherit; cursor: pointer;
     background: var(--card); color: inherit; border: 1px solid var(--line);
   }
   .card-btn:hover .arrow { color: var(--accent); transform: translate(2px, -2px); }
